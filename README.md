@@ -1,1 +1,73 @@
 # poo-t2
+
+# Tarefas
+
+## Etapa 1
+
+- Criar classe Individual
+- Criar classe Corporativo
+- Criar classe CartaoCredito
+- Criar classe Pix
+- Criar enum Categoria
+
+## Etapa 2
+
+- Criar classe abstrata Cliente
+- Criar classe forma pagamento
+- Criar classe Jogo
+
+## Etapa 3
+
+- Criar classe Contrato
+
+## Etapa 4
+
+- Criar classe App
+- Criar classe Main
+
+## Etapa 5
+
+- Criar classe BancoClientes
+- Criar classe BancoContratos
+- Criar classe BancoJogos
+
+## Etapa 6
+
+- Instalar Vaadin
+
+## Etapa 7
+
+- Criar tela principal (menu), botões linkando para telas em branco
+- Criar tela cadastrar cliente
+- Criar tela cadastrar jogo
+- Criar tela cadastrar forma de pagamento
+- Criar tela cadastrar contrato
+- Criar tela mostrar relatório de jogos
+- Criar tela mostrar relatório de clientes
+- Criar tela mostrar relatório de contratos
+- Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
+- Criar tela carregar dados (de arquivo CSV)
+- Criar tela finalizar sistema
+
+## Etapa 8 (tudo numa tela só)
+
+- Criar opção de remover os dados de um determinado contrato na tela de relatório de contrato
+- Criar opção para alterar os dados de um determinado cliente na tela de relatório de cliente
+
+## Etapa 9
+
+- Criar tela consultas
+- Criar botão para consultar jogo com maior valor diário
+- Criar botão para consultar contrato com maior valor final
+- Criar botão para consultar cliente com maior montante de contrato
+
+# Observações
+
+- Cuidar erros dos arquivos CSV de entrada
+- Colocar contratos numa queue (usar enqueue e dequeue)
+- Apenas 1 jogo por contrato
+- Se deleter o contrato, o jogo pode ser contratado por outro cliente
+- Botão carregar dados
+- Botão salvar dados
+- Botão finalizar sistema
+- 
