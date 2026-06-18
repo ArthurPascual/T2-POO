@@ -19,6 +19,8 @@
 ## Etapa 3
 
 - Criar classe Contrato
+- Implementar classe Cliente na classe Individual
+- Implementar classe Cliente na classe Corporativo
 
 ## Etapa 4
 
