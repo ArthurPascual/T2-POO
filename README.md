@@ -1,5 +1,7 @@
 # poo-t2
 
+https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Trab2-2026-1.pdf
+
 # Tarefas
 
 ## Etapa 1
