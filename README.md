@@ -1,5 +1,7 @@
 # poo-t2
 
+https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Trab2-2026-1.pdf
+
 # Tarefas
 
 ## Etapa 1
@@ -19,6 +21,8 @@
 ## Etapa 3
 
 - Criar classe Contrato
+- Implementar classe Cliente na classe Individual
+- Implementar classe Cliente na classe Corporativo
 
 ## Etapa 4
 
