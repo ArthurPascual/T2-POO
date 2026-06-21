@@ -17,5 +17,22 @@ public abstract class Cliente {
         return nome;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public abstract String descrever();
+
 }
