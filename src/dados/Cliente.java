@@ -10,15 +10,15 @@ public abstract class Cliente {
     }
 
     public int getNumero() {
-        return numero;
+        return this.numero;
     }
 
     public String getNome() {
-        return nome;
+        return this.nome;
     }
 
     public String getEmail() {
-        return email;
+        return this.email;
     }
 
     public void setNumero(int numero) {
