@@ -22,12 +22,7 @@ public class ACMESpiele {
     }
 
     public void inicializar(){
-        try{
-            carregarArquivosIniciais();
-            System.out.println("Carga de dados iniciais executada com sucesso!");
-        }catch(Exception e){
-            System.out.println("Erro crítico ao carregar dados iniciais: ");
-        }
+        carregarArquivosIniciais();
     }
 
     public void carregarArquivosIniciais(){
@@ -39,20 +34,4 @@ public class ACMESpiele {
             bancoContratos.cadastrarContrato(contratoValido);
         }
     }
-
-
-    public BancoClientes getBancoClientes() {
-        return this.bancoClientes;
-    }
-
-    public BancoJogos getBancoJogos() {
-        return this.bancoJogos;
-    }
-
-    public BancoContratos getBancoContratos() {
-        return this.bancoContratos;
-    }
-
-
-
 }

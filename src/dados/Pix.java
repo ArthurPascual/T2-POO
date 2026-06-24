@@ -5,7 +5,7 @@ public class Pix extends FormaPagamento{
 
     public Pix(int cod, int diaVencimento, String chave) {
         super(cod, diaVencimento);
-        this.chave = getChave();
+        this.chave = chave;
     }
 
     public String getChave() { return this.chave; }

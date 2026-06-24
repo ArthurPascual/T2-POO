@@ -20,7 +20,7 @@ public class Contrato {
     }
 
     public double calculcaValorFinal(){
-
+        return 0.0;
     }
 
     public int getId() { return this.id; }
