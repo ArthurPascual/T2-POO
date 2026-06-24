@@ -14,15 +14,14 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ## Etapa 2
 
-- [ ] Criar classe abstrata Cliente
-- [ ] Criar classe forma pagamento
-- [ ] Criar classe Jogo
+- [x] Criar classe abstrata Cliente
+- [x] Criar classe forma pagamento
+- [x] Criar classe Jogo
 
 ## Etapa 3
 
 - [ ] Criar classe Contrato
-- [ ] Implementar classe Cliente na classe Individual
-- [ ] Implementar classe Cliente na classe Corporativo
+- [ ] Implementar classe Cliente na classe Individual e Corporativo
 
 ## Etapa 4
 
