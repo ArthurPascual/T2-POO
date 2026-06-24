@@ -18,7 +18,6 @@ public class Individual extends Cliente {
 
     @Override
     public String descrever() {
-        // Formato: numero;nome;email;cpf
         return getNumero() + ";" + getNome() + ";" + getEmail() + ";" + this.cpf;
     }
 }
