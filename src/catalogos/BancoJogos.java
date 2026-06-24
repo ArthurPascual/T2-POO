@@ -1,7 +1,9 @@
-package dados;
+package catalogos;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import dados.Jogo;
 
 public class BancoJogos {
     private List<Jogo> jogos;

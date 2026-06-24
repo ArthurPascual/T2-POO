@@ -1,7 +1,9 @@
-package dados;
+package catalogos;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import dados.Contrato;
 
 public class BancoContratos {
     private List<Contrato> contratos;
