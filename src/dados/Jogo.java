@@ -14,4 +14,10 @@ public class Jogo {
         this.valorDiario = valorDiario;
         this.categoria = categoria;
     }
+
+    public int getCodigo() { return this.codigo; }
+    public String getNome() { return this.nome; }
+    public int getAno() { return this.ano; }
+    public double getValorDiario() { return this.valorDiario; }
+    public Categoria getCategoria() { return this.categoria; }
 }

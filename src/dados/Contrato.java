@@ -18,4 +18,15 @@ public class Contrato {
         this.jogo = jogo;
         this.formaPagamento = formaPagamento;
     }
+
+    public double calculcaValorFinal(){
+        return 0.0;
+    }
+
+    public int getId() { return this.id; }
+    public Date getData() { return this.data; }
+    public int getPeriodo() { return this.periodo; }
+    public Cliente getCliente() { return this.cliente; }
+    public Jogo getJogo() { return this.jogo; }
+    public FormaPagamento getFormaPagamento() { return this.formaPagamento; }
 }

@@ -8,4 +8,7 @@ public class FormaPagamento {
         this.cod = cod;
         this.diaVencimento = diaVencimento;
     }
+
+    public int getCod() { return this.cod; }
+    public int getDiaVencimento() { return this.diaVencimento; }
 }
