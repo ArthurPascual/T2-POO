@@ -3,12 +3,34 @@ public abstract class Cliente {
     private int numero;
     private String nome;
     private String email;
+    private FormaPagamento formaPagamento;
+    private Contrato contrato;
 
-    public Cliente(int numero, String nome, String email) {
+    public Cliente(int numero, String nome, String email, FormaPagamento formaPagamento, Contrato contrato) {
         this.numero = numero;
         this.nome = nome;
         this.email = email;
+        this.formaPagamento = formaPagamento;
+        this.contrato = contrato;
     }
+
+
+    public FormaPagamento getFormaPagamento() {
+        return this.formaPagamento;
+    }
+
+    public void setFormaPagamento(FormaPagamento formaPagamento) {
+        this.formaPagamento = formaPagamento;
+    }
+
+    public Contrato getContrato() {
+        return this.contrato;
+    }
+
+    public void setContrato(Contrato contrato) {
+        this.contrato = contrato;
+    }
+    
 
     public int getNumero() {
         return this.numero;
