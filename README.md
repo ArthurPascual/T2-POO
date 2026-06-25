@@ -44,7 +44,7 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ## Etapa 6
 
-- [ ] Instalar Vaadin
+- [x] Instalar Vaadin
 
 ## Etapa 7
 
