@@ -20,23 +20,27 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ## Etapa 3
 
-- [ ] Criar classe Contrato
-- [ ] Implementar classe Cliente na classe Individual e Corporativo
+- [x] Criar classe Contrato
+- [x] Implementar classe Cliente na classe Individual e Corporativo
 
 ## Etapa 4
 
-- [ ] Criar classe App
-- [ ] Criar classe Main
+- [x] Criar classe App
+- [x] Criar classe Main
 
 ## Etapa 5
 
-- [ ] Criar classe BancoClientes
-- [ ] Criar classe BancoContratos
-- [ ] Criar classe BancoJogos
+- [x] Criar classe BancoClientes
+- [x] Criar classe BancoContratos
+- [x] Criar classe BancoJogos
 
 ## Etapa 5.5
 
-- [ ] Fazer relacionamentos, implementações, extends, etc
+- [x] Fazer relacionamentos, implementações, extends, etc
+- [ ] Implementar formas de pagamento no cliente
+- [ ] Implementar contratos no cliente
+- [ ] Implementar contrato na classe Jogo
+- [ ] Fazer método calculcaValorFinal do Contrato
 
 ## Etapa 6
 
