@@ -37,10 +37,10 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 ## Etapa 5.5
 
 - [x] Fazer relacionamentos, implementações, extends, etc
-- [ ] Implementar formas de pagamento no cliente
-- [ ] Implementar contratos no cliente
-- [ ] Implementar contrato na classe Jogo
-- [ ] Fazer método calculcaValorFinal do Contrato
+- [x] Implementar formas de pagamento no cliente
+- [x] Implementar contratos no cliente
+- [x] Implementar contrato na classe Jogo
+- [x] Fazer método calculcaValorFinal do Contrato
 
 ## Etapa 6
 
