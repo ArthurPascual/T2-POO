@@ -1,4 +1,4 @@
-package com.example.examplefeature.ui;
+package com.example.tela;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.notification.Notification;
