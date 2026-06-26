@@ -48,7 +48,7 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ## Etapa 7
 
-- [ ] Criar tela principal (menu), botões linkando para telas em branco
+- [x] Criar tela principal (menu), botões linkando para telas em branco
 - [ ] Criar tela cadastrar cliente
 - [ ] Criar tela cadastrar jogo
 - [ ] Criar tela cadastrar forma de pagamento
