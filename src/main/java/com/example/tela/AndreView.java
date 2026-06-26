@@ -9,7 +9,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "andre")
 @PageTitle("André")
-@Menu(order = 1, icon = "icons/clipboard-check.svg", title = "André")
+@Menu(order = 0, icon = "icons/clipboard-check.svg", title = "André")
 
 class AndreView extends VerticalLayout {
     AndreView() {
