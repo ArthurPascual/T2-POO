@@ -21,14 +21,11 @@ public class ACMESpiele {
         this.filaContratosTemporaria = new LinkedList<>();
     }
 
-    public void inicializar(){
+    public void inicializar() {
         carregarArquivosIniciais();
     }
 
-    public void carregarArquivosIniciais(){
-        //implemenatar a leitura dos arquvivos
-
-
+    public void carregarArquivosIniciais() {
         while (!filaContratosTemporaria.isEmpty()) {
             Contrato contratoValido = filaContratosTemporaria.poll();
             bancoContratos.cadastrarContrato(contratoValido);

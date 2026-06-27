@@ -1,4 +1,5 @@
 package dados;
+
 public abstract class Cliente {
     private int numero;
     private String nome;
@@ -13,7 +14,6 @@ public abstract class Cliente {
         this.formaPagamento = formaPagamento;
         this.contrato = contrato;
     }
-
 
     public FormaPagamento getFormaPagamento() {
         return this.formaPagamento;
@@ -30,7 +30,6 @@ public abstract class Cliente {
     public void setContrato(Contrato contrato) {
         this.contrato = contrato;
     }
-    
 
     public int getNumero() {
         return this.numero;
