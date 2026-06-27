@@ -49,16 +49,26 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 ## Etapa 7
 
 - [x] Criar tela principal (menu), botões linkando para telas em branco
+
+### André
+
 - [ ] Criar tela cadastrar cliente
-- [ ] Criar tela cadastrar jogo
-- [ ] Criar tela cadastrar forma de pagamento
 - [ ] Criar tela cadastrar contrato
-- [ ] Criar tela mostrar relatório de jogos
-- [ ] Criar tela mostrar relatório de clientes
 - [ ] Criar tela mostrar relatório de contratos
-- [ ] Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
-- [ ] Criar tela carregar dados (de arquivo CSV)
 - [ ] Criar tela finalizar sistema
+
+### Arthur
+
+- [ ] Criar tela cadastrar jogo
+- [ ] Criar tela mostrar relatório de jogos
+- [ ] Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
+
+### Douglas
+
+- [ ] Criar tela cadastrar forma de pagamento
+- [ ] Criar tela mostrar relatório de clientes
+- [ ] Criar tela carregar dados (de arquivo CSV)
+
 
 ## Etapa 8 (tudo numa tela só)
 
@@ -75,10 +85,9 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 # Observações
 
 - [ ] Cuidar erros dos arquivos CSV de entrada
-- [ ] Colocar contratos numa queue (usar enqueue e dequeue)
+- [x] Colocar contratos numa queue (usar enqueue e dequeue)
 - [ ] Apenas 1 jogo por contrato
 - [ ] Se deleter o contrato, o jogo pode ser contratado por outro cliente
 - [ ] Botão carregar dados
 - [ ] Botão salvar dados
 - [ ] Botão finalizar sistema
-- 
