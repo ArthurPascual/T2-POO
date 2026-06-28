@@ -12,6 +12,7 @@ import catalogos.BancoJogos;
 import dados.Cliente;
 import dados.Contrato;
 import dados.Corporativo;
+import dados.FormaPagamento;
 import dados.Individual;
 
 @Component
@@ -55,7 +56,15 @@ public class ACMESpiele {
     }
 
     public List<Cliente> listarTodosClientes() {
-        this.bancoClientes.testeClientesIniciais();
         return this.bancoClientes.getClientes();
     }
+
+    public boolean cadastrarFormaPagamentoSite(FormaPagamento novaFormaPagamento) {
+        if (novaFormaPagamento == null) {
+            return false;
+        }
+
+        return bancoFormaPagamento.cadastrarFormaPagamento(novaFormaPagamento);
+    }
+
 }
