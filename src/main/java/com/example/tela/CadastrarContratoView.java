@@ -9,6 +9,7 @@ import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
 import dados.Cliente;
+import dados.Jogo;
 
 @Route(value = "cadastrar-contrato")
 @PageTitle("Cadastrar contrato")
@@ -24,11 +25,19 @@ class CadastrarContratoView extends VerticalLayout {
         gridClientes.addColumn((Cliente cliente) -> cliente.getNumero()).setHeader("Número");
         gridClientes.addColumn((Cliente cliente) -> cliente.getNome()).setHeader("Nome");
         gridClientes.addColumn((Cliente cliente) -> cliente.getEmail()).setHeader("Email");
-
         gridClientes.setItems(this.acmeSpiele.getClientes());
-
         gridClientes.setEmptyStateText(
                 "Você ainda não possui clientes cadastrados. Cadastre um cliente para poder cadastrar um contrato.");
         add(gridClientes);
+
+        Grid<Jogo> gridJogos = new Grid<>(Jogo.class, false);
+        gridJogos.addColumn((Jogo jogo) -> jogo.getCodigo()).setHeader("Código");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getNome()).setHeader("Nome");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getAno()).setHeader("Ano");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getValorDiario()).setHeader("Valor diário");
+        gridJogos.setItems(this.acmeSpiele.getJogos());
+        gridJogos.setEmptyStateText(
+                "Você ainda não possui jogos cadastrados. Cadastre um jogo para poder cadastrar um contrato.");
+        add(gridJogos);
     }
 }
