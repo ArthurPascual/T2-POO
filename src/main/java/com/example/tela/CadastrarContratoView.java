@@ -3,6 +3,8 @@ package com.example.tela;
 import com.vaadin.flow.router.Menu;
 
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -23,11 +25,17 @@ class CadastrarContratoView extends VerticalLayout {
     CadastrarContratoView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
 
+        H1 titulo = new H1("Cadastrar contrato");
+        add(titulo);
+
         renderGridClientes();
         renderGridJogos();
     }
 
     private void renderGridClientes() {
+        H2 subtituloClientes = new H2("Selecione um cliente:");
+        add(subtituloClientes);
+
         Grid<Cliente> gridClientes = new Grid<>(Cliente.class, false);
         gridClientes.addColumn((Cliente cliente) -> cliente.getNumero()).setHeader("Número");
         gridClientes.addColumn((Cliente cliente) -> cliente.getNome()).setHeader("Nome");
@@ -40,6 +48,9 @@ class CadastrarContratoView extends VerticalLayout {
     }
 
     private void renderGridJogos() {
+        H2 subtituloJogos = new H2("Selecione um jogo:");
+        add(subtituloJogos);
+
         Grid<Jogo> gridJogos = new Grid<>(Jogo.class, false);
         gridJogos.addColumn((Jogo jogo) -> jogo.getCodigo()).setHeader("Código");
         gridJogos.addColumn((Jogo jogo) -> jogo.getNome()).setHeader("Nome");
