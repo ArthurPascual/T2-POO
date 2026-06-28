@@ -18,21 +18,20 @@ public class BancoClientes {
         }
 
         // validar se o número já existe na coleção de clientes
-        for (Cliente c : clientes) {
-            if (c.getNumero() == cliente.getNumero()) {
-                return false; 
-            }
+        boolean clienteJaExiste = getCliente(cliente.getNumero()) != null;
+        if (clienteJaExiste) {
+            return false;
         }
 
-        clientes.add(cliente);
+        this.clientes.add(cliente);
         // ordenar a lista de clientes pelo número do cliente
-        clientes.sort((c1, c2) -> Integer.compare(c1.getNumero(), c2.getNumero()));
+        this.clientes.sort((c1, c2) -> Integer.compare(c1.getNumero(), c2.getNumero()));
 
         return true;
     }
 
     // pesquisar cliente por numero
-    public Cliente pesquisarCliente(int numero) {
+    public Cliente getCliente(int numero) {
         for (Cliente c : clientes) {
             if (c.getNumero() == numero) {
                 return c;
@@ -41,7 +40,7 @@ public class BancoClientes {
         return null;
     }
 
-    //retornar lista de clientes cadastrados
+    // retornar lista de clientes cadastrados
     public List<Cliente> getClientes() {
         return this.clientes;
     }

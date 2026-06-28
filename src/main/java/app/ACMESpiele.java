@@ -3,10 +3,12 @@ package app;
 import dados.*;
 import catalogos.*;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class ACMESpiele {
     private BancoClientes bancoClientes;
     private BancoJogos bancoJogos;
@@ -21,17 +23,26 @@ public class ACMESpiele {
         this.filaContratosTemporaria = new LinkedList<>();
     }
 
-    public void inicializar(){
+    public void inicializar() {
         carregarArquivosIniciais();
     }
 
-    public void carregarArquivosIniciais(){
-        //implemenatar a leitura dos arquvivos
-
-
+    public void carregarArquivosIniciais() {
         while (!filaContratosTemporaria.isEmpty()) {
             Contrato contratoValido = filaContratosTemporaria.poll();
             bancoContratos.cadastrarContrato(contratoValido);
         }
+    }
+
+    public boolean cadastrarCliente(String nome, String email, String cpfCnpj, int numero, String nomeFantasia) {
+        Cliente novoCliente;
+
+        if (nomeFantasia != null && !nomeFantasia.isEmpty()) {
+            novoCliente = new Corporativo(numero, nome, email, cpfCnpj, nomeFantasia);
+        } else {
+            novoCliente = new Individual(numero, nome, email, cpfCnpj);
+        }
+
+        return bancoClientes.cadastrarCliente(novoCliente);
     }
 }
