@@ -1,18 +1,18 @@
 package dados;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import catalogos.BancoContratos;
 
 public class Contrato {
     private int id;
-    private Date data;
+    private LocalDate data;
     private int periodo;
     private Cliente cliente;
     private Jogo jogo;
     private FormaPagamento formaPagamento;
 
-    public Contrato(int id, Date data, int periodo, Cliente cliente, Jogo jogo, FormaPagamento formaPagamento) {
+    public Contrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo, FormaPagamento formaPagamento) {
         this.id = id;
         this.data = data;
         this.periodo = periodo;
@@ -60,7 +60,7 @@ public class Contrato {
         return this.id;
     }
 
-    public Date getData() {
+    public LocalDate getData() {
         return this.data;
     }
 

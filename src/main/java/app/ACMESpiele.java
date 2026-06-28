@@ -3,6 +3,7 @@ package app;
 import dados.*;
 import catalogos.*;
 
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -49,5 +50,11 @@ public class ACMESpiele {
 
     public List<Cliente> getClientes() {
         return bancoClientes.getClientes();
+    }
+
+    public boolean cadastrarContrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo,
+            FormaPagamento formaPagamento) {
+        Contrato novoContrato = new Contrato(id, data, periodo, cliente, jogo, formaPagamento);
+        return bancoContratos.cadastrarContrato(novoContrato);
     }
 }

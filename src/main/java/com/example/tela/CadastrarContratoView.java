@@ -2,10 +2,17 @@ package com.example.tela;
 
 import com.vaadin.flow.router.Menu;
 
+import java.time.LocalDate;
+
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.IntegerField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -24,6 +31,9 @@ class CadastrarContratoView extends VerticalLayout {
     private Jogo jogoSelecionado;
     private FormaPagamento formaPagamentoSelecionada;
     private Grid<FormaPagamento> gridFormasPagamento;
+    IntegerField campoId = new IntegerField("ID");
+    DatePicker campoDataInicio = new DatePicker("Data de início");
+    IntegerField campoPeriodo = new IntegerField("Período em dias");
 
     CadastrarContratoView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
@@ -34,6 +44,8 @@ class CadastrarContratoView extends VerticalLayout {
         renderGridClientes();
         renderGridJogos();
         renderFormasPagamento();
+        renderCampos();
+        renderBotaoCadastrarContrato();
     }
 
     private void renderGridClientes() {
@@ -118,5 +130,27 @@ class CadastrarContratoView extends VerticalLayout {
         if (this.clienteSelecionado != null) {
             this.gridFormasPagamento.setItems(this.clienteSelecionado.getFormasPagamento());
         }
+    }
+
+    private void renderCampos() {
+        this.campoId.setRequired(true);
+        this.campoId.setHelperText(
+                "Esse é seu ID único no sistema");
+        add(this.campoId);
+
+        this.campoDataInicio.setRequired(true);
+        this.campoDataInicio.setRequired(true);
+        add(this.campoDataInicio);
+
+        this.campoPeriodo.setRequired(true);
+        add(this.campoPeriodo);
+    }
+
+    private void renderBotaoCadastrarContrato() {
+        Button botaoCadastrarContrato = new Button("Cadastrar cliente");
+        botaoCadastrarContrato.addClickListener(event -> {
+
+        });
+        add(botaoCadastrarContrato);
     }
 }
