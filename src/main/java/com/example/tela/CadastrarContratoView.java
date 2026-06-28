@@ -23,6 +23,11 @@ class CadastrarContratoView extends VerticalLayout {
     CadastrarContratoView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
 
+        renderGridClientes();
+        renderGridJogos();
+    }
+
+    private void renderGridClientes() {
         Grid<Cliente> gridClientes = new Grid<>(Cliente.class, false);
         gridClientes.addColumn((Cliente cliente) -> cliente.getNumero()).setHeader("Número");
         gridClientes.addColumn((Cliente cliente) -> cliente.getNome()).setHeader("Nome");
@@ -32,7 +37,9 @@ class CadastrarContratoView extends VerticalLayout {
                 "Você ainda não possui clientes cadastrados. Cadastre um cliente para poder cadastrar um contrato.");
         gridClientes.addItemClickListener(event -> this.clienteSelecionado = event.getItem());
         add(gridClientes);
+    }
 
+    private void renderGridJogos() {
         Grid<Jogo> gridJogos = new Grid<>(Jogo.class, false);
         gridJogos.addColumn((Jogo jogo) -> jogo.getCodigo()).setHeader("Código");
         gridJogos.addColumn((Jogo jogo) -> jogo.getNome()).setHeader("Nome");
@@ -43,5 +50,6 @@ class CadastrarContratoView extends VerticalLayout {
                 "Você ainda não possui jogos cadastrados. Cadastre um jogo para poder cadastrar um contrato.");
         gridJogos.addItemClickListener(event -> this.jogoSelecionado = event.getItem());
         add(gridJogos);
+
     }
 }
