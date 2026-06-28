@@ -17,21 +17,20 @@ public class BancoJogos {
             return false;
         }
 
-        for (Jogo j : jogos) {
-            if (j.getCodigo() == jogo.getCodigo()) {
-                return false; 
-            }
+        boolean jogoJaExiste = getJogo(jogo.getCodigo()) != null;
+        if (jogoJaExiste) {
+            return false;
         }
 
         jogos.add(jogo);
         // ordenar a lista de jogos pelo código do jogo
         jogos.sort((j1, j2) -> Integer.compare(j1.getCodigo(), j2.getCodigo()));
-        
+
         return true;
     }
 
-    //pesquisar jogo por codigo
-    public Jogo pesquisarJogo(int codigo) {
+    // pesquisar jogo por codigo
+    public Jogo getJogo(int codigo) {
         for (Jogo j : jogos) {
             if (j.getCodigo() == codigo) {
                 return j;
