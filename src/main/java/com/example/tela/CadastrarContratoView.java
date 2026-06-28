@@ -149,7 +149,26 @@ class CadastrarContratoView extends VerticalLayout {
     private void renderBotaoCadastrarContrato() {
         Button botaoCadastrarContrato = new Button("Cadastrar cliente");
         botaoCadastrarContrato.addClickListener(event -> {
+            int id = campoId.getValue();
+            LocalDate dataInicio = campoDataInicio.getValue();
+            int periodo = campoPeriodo.getValue();
 
+            boolean contratoCadastradoComSucesso = this.acmeSpiele.cadastrarContrato(id, dataInicio, periodo,
+                    clienteSelecionado, jogoSelecionado, formaPagamentoSelecionada);
+
+            if (!contratoCadastradoComSucesso) {
+                Notification notificationError = Notification.show(
+                        "Erro ao cadastrar contrato. Verifique se o ID já está em uso ou se o jogo já está contratado.");
+                notificationError.addThemeVariants(NotificationVariant.ERROR);
+                return;
+            }
+
+            Notification notificationSuccess = Notification.show("Contrato cadastrado com sucesso!");
+            notificationSuccess.addThemeVariants(NotificationVariant.SUCCESS);
+
+            campoId.clear();
+            campoDataInicio.clear();
+            campoPeriodo.clear();
         });
         add(botaoCadastrarContrato);
     }
