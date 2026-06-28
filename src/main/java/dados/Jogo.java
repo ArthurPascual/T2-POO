@@ -18,7 +18,7 @@ public class Jogo {
         this.ano = ano;
         this.valorDiario = valorDiario;
         this.categoria = categoria;
-        this.contratos = new ArrayList<>();
+        this.contratos = new ArrayList<Contrato>();
     }
 
     public int getCodigo() {
