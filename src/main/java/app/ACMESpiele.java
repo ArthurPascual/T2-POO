@@ -1,18 +1,25 @@
 package app;
 
-import dados.*;
-import catalogos.*;
-
 import java.util.LinkedList;
 import java.util.Queue;
 
 import org.springframework.stereotype.Component;
+
+import catalogos.BancoClientes;
+import catalogos.BancoContratos;
+import catalogos.BancoFormaPagamento;
+import catalogos.BancoJogos;
+import dados.Cliente;
+import dados.Contrato;
+import dados.Corporativo;
+import dados.Individual;
 
 @Component
 public class ACMESpiele {
     private BancoClientes bancoClientes;
     private BancoJogos bancoJogos;
     private BancoContratos bancoContratos;
+    private BancoFormaPagamento bancoFormaPagamento;
 
     private Queue<Contrato> filaContratosTemporaria;
 
@@ -20,6 +27,7 @@ public class ACMESpiele {
         this.bancoClientes = new BancoClientes();
         this.bancoJogos = new BancoJogos();
         this.bancoContratos = new BancoContratos();
+        this.bancoFormaPagamento = new BancoFormaPagamento();
         this.filaContratosTemporaria = new LinkedList<>();
     }
 
@@ -44,5 +52,9 @@ public class ACMESpiele {
         }
 
         return bancoClientes.cadastrarCliente(novoCliente);
+    }
+
+    public BancoFormaPagamento getBancoFormaPagamento() {
+        return this.bancoFormaPagamento;
     }
 }

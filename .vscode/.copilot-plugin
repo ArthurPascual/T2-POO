@@ -1,6 +1,6 @@
 # Vaadin Copilot Integration Runtime Properties
-# Thu, 25 Jun 2026 10:53:20 GMT
+# Sun, 28 Jun 2026 14:01:10 GMT
 ide = vscode
-endpoint = http\://127.0.0.1\:49895/copilot-9be4c5ef-0dd2-4a94-827a-2a6f52c25105
+endpoint = http\://127.0.0.1\:57517/copilot-8eccc7a3-836e-43de-afe8-493607bb4fdd
 version = 1.1.8
 supportedActions = write,writeBase64,undo,redo,showInIde,refresh
