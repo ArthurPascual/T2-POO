@@ -20,7 +20,7 @@ public class BancoClientes {
         // validar se o número já existe na coleção de clientes
         for (Cliente c : clientes) {
             if (c.getNumero() == cliente.getNumero()) {
-                return false; 
+                return false;
             }
         }
 
@@ -41,7 +41,7 @@ public class BancoClientes {
         return null;
     }
 
-    //retornar lista de clientes cadastrados
+    // retornar lista de clientes cadastrados
     public List<Cliente> getClientes() {
         return this.clientes;
     }

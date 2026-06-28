@@ -1,7 +1,6 @@
 package dados;
 
 import java.util.Date;
-import java.util.List;
 
 import catalogos.BancoContratos;
 
@@ -22,10 +21,10 @@ public class Contrato {
         this.formaPagamento = formaPagamento;
     }
 
-    public double calculcaValorFinal(BancoContratos bancoContratos){
+    public double calculcaValorFinal(BancoContratos bancoContratos) {
         double valorFinal = this.jogo.getValorDiario();
 
-        if(this.jogo.getCategoria() == Categoria.AVENTURA){
+        if (this.jogo.getCategoria() == Categoria.AVENTURA) {
             valorFinal += this.jogo.getValorDiario() * 0.05;
         } else if (this.jogo.getCategoria() == Categoria.ESTRATEGIA) {
             valorFinal += this.jogo.getValorDiario() * 0.10;
@@ -33,33 +32,51 @@ public class Contrato {
             valorFinal += this.jogo.getValorDiario() * 0.15;
         }
 
-        if(this.formaPagamento instanceof CartaoCredito){
+        if (this.formaPagamento instanceof CartaoCredito) {
             valorFinal += this.jogo.getValorDiario() * 0.05;
-        } else if (this.formaPagamento instanceof Pix){
+        } else if (this.formaPagamento instanceof Pix) {
             valorFinal -= this.jogo.getValorDiario() * 0.05;
         }
 
         // Contagem de contratos do cliente
         int quantidadeDeTodosOsContratos = 0;
 
-        // varre a lista com todos os contratos cadastrados, vendo se possui mais de um contrato por cliente
-        for(Contrato contrato : bancoContratos.getContratos()){
-            if(contrato.getCliente().getNumero() == this.cliente.getNumero()){
+        // varre a lista com todos os contratos cadastrados, vendo se possui mais de um
+        // contrato por cliente
+        for (Contrato contrato : bancoContratos.getContratos()) {
+            if (contrato.getCliente().getNumero() == this.cliente.getNumero()) {
                 quantidadeDeTodosOsContratos++;
             }
         }
 
-        if(quantidadeDeTodosOsContratos > 2){
+        if (quantidadeDeTodosOsContratos > 2) {
             valorFinal -= valorFinal * 0.03;
         }
 
         return valorFinal;
     }
 
-    public int getId() { return this.id; }
-    public Date getData() { return this.data; }
-    public int getPeriodo() { return this.periodo; }
-    public Cliente getCliente() { return this.cliente; }
-    public Jogo getJogo() { return this.jogo; }
-    public FormaPagamento getFormaPagamento() { return this.formaPagamento; }
+    public int getId() {
+        return this.id;
+    }
+
+    public Date getData() {
+        return this.data;
+    }
+
+    public int getPeriodo() {
+        return this.periodo;
+    }
+
+    public Cliente getCliente() {
+        return this.cliente;
+    }
+
+    public Jogo getJogo() {
+        return this.jogo;
+    }
+
+    public FormaPagamento getFormaPagamento() {
+        return this.formaPagamento;
+    }
 }

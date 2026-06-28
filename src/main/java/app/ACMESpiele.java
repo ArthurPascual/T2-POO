@@ -3,10 +3,12 @@ package app;
 import dados.*;
 import catalogos.*;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class ACMESpiele {
     private BancoClientes bancoClientes;
     private BancoJogos bancoJogos;
