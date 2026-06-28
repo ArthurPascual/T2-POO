@@ -52,8 +52,8 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ### André
 
-- [ ] Criar tela cadastrar cliente
-- [ ] Criar tela cadastrar contrato
+- [x] Criar tela cadastrar cliente
+- [x] Criar tela cadastrar contrato
 - [ ] Criar tela mostrar relatório de contratos
 - [ ] Criar tela finalizar sistema
 
