@@ -23,10 +23,14 @@ public class BancoContratos {
             return false;
         }
 
-        contratos.add(contrato);
+        if (contrato.getJogo().estaContratado()) {
+            return false;
+        }
+
+        this.contratos.add(contrato);
 
         // comparar contratos pelo id, ordem DECRESCENTE
-        contratos.sort((c1, c2) -> Integer.compare(c2.getId(), c1.getId()));
+        this.contratos.sort((c1, c2) -> Integer.compare(c2.getId(), c1.getId()));
 
         return true;
     }
