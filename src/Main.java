@@ -5,5 +5,4 @@ public class Main {
         ACMESpiele sistema = new ACMESpiele();
         sistema.inicializar();
     }
-
 }
