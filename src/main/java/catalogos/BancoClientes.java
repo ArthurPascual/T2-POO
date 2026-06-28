@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dados.Cliente;
-
+import dados.Individual;
 public class BancoClientes {
     private List<Cliente> clientes;
 
@@ -43,5 +43,15 @@ public class BancoClientes {
     // retornar lista de clientes cadastrados
     public List<Cliente> getClientes() {
         return this.clientes;
+    }
+
+    public void testeClientesIniciais () {
+        Individual  c1 = new Individual(1, "Cliente 1", "cliente1@email.com", "123.456.789-00");
+        Individual  c2 = new Individual(2, "Cliente 2", "cliente2@email.com", "987.654.321-00");
+        Individual  c3 = new Individual(3, "Cliente 3", "cedsada2@", "111.222.333-44");
+        this.clientes.add(c1);
+        this.clientes.add(c2);
+        this.clientes.add(c3);
+
     }
 }
