@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 
 import catalogos.BancoClientes;
 import catalogos.BancoContratos;
-import catalogos.BancoFormaPagamento;
 import catalogos.BancoJogos;
 import dados.Cliente;
 import dados.Contrato;
@@ -20,7 +19,7 @@ public class ACMESpiele {
     private BancoClientes bancoClientes;
     private BancoJogos bancoJogos;
     private BancoContratos bancoContratos;
-    private BancoFormaPagamento bancoFormaPagamento;
+    
 
     private Queue<Contrato> filaContratosTemporaria;
 
@@ -28,7 +27,7 @@ public class ACMESpiele {
         this.bancoClientes = new BancoClientes();
         this.bancoJogos = new BancoJogos();
         this.bancoContratos = new BancoContratos();
-        this.bancoFormaPagamento = new BancoFormaPagamento();
+        
         this.filaContratosTemporaria = new LinkedList<>();
     }
 
@@ -64,7 +63,15 @@ public class ACMESpiele {
             return false;
         }
 
-        return bancoFormaPagamento.cadastrarFormaPagamento(novaFormaPagamento);
+        int codigo = novaFormaPagamento.getCod();
+        for (Cliente c : bancoClientes.getClientes()) {
+            for (FormaPagamento fp : c.getFormasPagamento()) {
+                if (fp.getCod() == codigo) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
 }
