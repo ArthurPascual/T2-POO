@@ -23,10 +23,7 @@ import dados.Jogo;
 
 class RelatorioJogosView extends VerticalLayout {
 
-  private ACMESpiele acmeSpiele;
-
   RelatorioJogosView(ACMESpiele acmeSpiele) {
-    this.acmeSpiele = acmeSpiele;
 
     List<Jogo> listaDeJogos = acmeSpiele.getJogos();
 
