@@ -11,6 +11,7 @@ import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
 import dados.Cliente;
+import dados.FormaPagamento;
 import dados.Jogo;
 
 @Route(value = "cadastrar-contrato")
@@ -21,6 +22,8 @@ class CadastrarContratoView extends VerticalLayout {
     private ACMESpiele acmeSpiele;
     private Cliente clienteSelecionado;
     private Jogo jogoSelecionado;
+    private FormaPagamento formaPagamentoSelecionada;
+    private Grid<FormaPagamento> gridFormasPagamento;
 
     CadastrarContratoView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
@@ -30,6 +33,7 @@ class CadastrarContratoView extends VerticalLayout {
 
         renderGridClientes();
         renderGridJogos();
+        renderFormasPagamento();
     }
 
     private void renderGridClientes() {
@@ -43,7 +47,11 @@ class CadastrarContratoView extends VerticalLayout {
         gridClientes.setItems(this.acmeSpiele.getClientes());
         gridClientes.setEmptyStateText(
                 "Você ainda não possui clientes cadastrados. Cadastre um cliente para poder cadastrar um contrato.");
-        gridClientes.addItemClickListener(event -> this.clienteSelecionado = event.getItem());
+        gridClientes.addItemClickListener(event -> {
+            this.clienteSelecionado = event.getItem();
+            this.formaPagamentoSelecionada = null;
+            updateFormasPagamentoGrid();
+        });
         add(gridClientes);
     }
 
@@ -61,6 +69,54 @@ class CadastrarContratoView extends VerticalLayout {
                 "Você ainda não possui jogos cadastrados. Cadastre um jogo para poder cadastrar um contrato.");
         gridJogos.addItemClickListener(event -> this.jogoSelecionado = event.getItem());
         add(gridJogos);
+    }
 
+    private void renderFormasPagamento() {
+        H2 subtituloPagamento = new H2("Selecione a forma de pagamento:");
+        add(subtituloPagamento);
+
+        this.gridFormasPagamento = new Grid<>(FormaPagamento.class, false);
+        this.gridFormasPagamento.addColumn((FormaPagamento formaPagamento) -> {
+            if (formaPagamento instanceof dados.CartaoCredito) {
+                return "Cartão de crédito";
+            }
+
+            if (formaPagamento instanceof dados.Pix) {
+                return "Pix";
+            }
+
+            return "Forma de pagamento desconhecida";
+        }).setHeader("Tipo");
+        this.gridFormasPagamento
+                .addColumn((FormaPagamento formaPagamento) -> formaPagamento.getDiaVencimento()
+                        .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                .setHeader("Data de vencimento");
+        this.gridFormasPagamento.addColumn((FormaPagamento formaPagamento) -> {
+            if (formaPagamento instanceof dados.CartaoCredito) {
+                return ((dados.CartaoCredito) formaPagamento).getNumero();
+            }
+
+            if (formaPagamento instanceof dados.Pix) {
+                return ((dados.Pix) formaPagamento).getChave();
+            }
+
+            return "Forma de pagamento desconhecida";
+        }).setHeader("Número/Chave");
+
+        this.gridFormasPagamento.setEmptyStateText(
+                "Esse cliente não possui formas de pagamento cadastradas. Cadastre uma forma de pagamento para poder cadastrar um contrato.");
+
+        updateFormasPagamentoGrid();
+
+        this.gridFormasPagamento.addItemClickListener(event -> {
+            this.formaPagamentoSelecionada = event.getItem();
+        });
+        add(this.gridFormasPagamento);
+    }
+
+    private void updateFormasPagamentoGrid() {
+        if (this.clienteSelecionado != null) {
+            this.gridFormasPagamento.setItems(this.clienteSelecionado.getFormasPagamento());
+        }
     }
 }
