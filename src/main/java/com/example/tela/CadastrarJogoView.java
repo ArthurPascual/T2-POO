@@ -38,6 +38,12 @@ class CadastrarJogoView extends VerticalLayout {
     add(txtCodigo, txtNome, txtAno, txtValorDiario, comboCategoria, btnCadastrarJogo);
     btnCadastrarJogo.addClickListener(event -> {
       try{
+
+        if(comboCategoria.getValue() == null){
+          Notification notificationError = Notification.show("Aviso: Selecione uma Categoria de Jogo");
+          notificationError.addThemeVariants(NotificationVariant.ERROR);
+          return;
+        }
         
         int codigo = Integer.parseInt(txtCodigo.getValue());
         String nome = txtNome.getValue();
@@ -57,12 +63,6 @@ class CadastrarJogoView extends VerticalLayout {
 
         } else {
           Notification.show("Erro: Já existe um jogo com o código " + codigo);
-        }
-
-        if(comboCategoria == null){
-          Notification notificationError = Notification.show("Aviso: Selecione uma Categoria de Jogo");
-          notificationError.addThemeVariants(NotificationVariant.ERROR);
-          return;
         }
 
         Notification notificationSuccess = Notification.show("Jogo cadastrado com sucesso!");
