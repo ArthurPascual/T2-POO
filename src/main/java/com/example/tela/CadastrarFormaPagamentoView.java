@@ -1,7 +1,6 @@
 package com.example.tela;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -19,10 +18,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
-import dados.CartaoCredito;
 import dados.Cliente;
-import dados.FormaPagamento;
-import dados.Pix;
 
 @Route(value = "cadastrar-forma-pagamento")
 @PageTitle("Cadastrar forma de pagamento")
@@ -42,7 +38,7 @@ class CadastrarFormaPagamentoView extends VerticalLayout {
         gridClientes.addColumn(Cliente::getNumero).setHeader("Número");
         gridClientes.addColumn(Cliente::getNome).setHeader("Nome");
         gridClientes.addColumn(Cliente::getEmail).setHeader("Email");
-        gridClientes.setItems(acmeSpiele.listarTodosClientes());
+        gridClientes.setItems(acmeSpiele.getClientes());
         gridClientes.setSelectionMode(Grid.SelectionMode.SINGLE);
         add(gridClientes);
 
@@ -97,7 +93,7 @@ class CadastrarFormaPagamentoView extends VerticalLayout {
 
                 int cod = campoCod.getValue();
                 int diaVencimento = campoDiaVencimento.getValue();
-                
+
                 if (diaVencimento < 1 || diaVencimento > 31) {
                     Notification n = Notification.show("Erro: O dia de vencimento deve ser entre 1 e 31!");
                     n.addThemeVariants(NotificationVariant.LUMO_ERROR);
@@ -106,35 +102,23 @@ class CadastrarFormaPagamentoView extends VerticalLayout {
 
                 String tipoSelecionado = comboTipo.getValue();
 
-                FormaPagamento novaForma = null;
-
+                String numeroPrincipal = null;
+                LocalDate dataValidade = campoValidadeCartao.getValue();
+                
                 if ("Cartão de Crédito".equals(tipoSelecionado)) {
-                    String numCartao = campoNumeroCartao.getValue();
-                    LocalDate localDate = campoValidadeCartao.getValue();
-
-                    if (localDate == null) {
-                        Notification n = Notification.show("Erro: Selecione a data de validade!");
-                        n.addThemeVariants(NotificationVariant.LUMO_ERROR);
-                        return;
-                    }
-
-                    Date dataValidade = java.sql.Date.valueOf(localDate);
-                    novaForma = new CartaoCredito(cod, diaVencimento, numCartao, dataValidade);
+                    numeroPrincipal = campoNumeroCartao.getValue();
 
                 } else if ("Pix".equals(tipoSelecionado)) {
-                    String chave = campoChavePix.getValue();
-                    novaForma = new Pix(cod, diaVencimento, chave);
+                    numeroPrincipal = campoChavePix.getValue();
                 }
 
-                boolean sucesso = acmeSpiele.cadastrarFormaPagamentoSite(novaForma);
+                boolean sucesso = acmeSpiele.cadastrarFormaPagamento(cod, diaVencimento, clienteSelecionado, numeroPrincipal, dataValidade);
 
                 if (!sucesso) {
-                    Notification n = Notification.show("Erro: Código de Forma de Pagamentojá cadastrado no sistema!");
+                    Notification n = Notification.show("Erro: Código de Forma de Pagamento já cadastrado no sistema!");
                     n.addThemeVariants(NotificationVariant.LUMO_ERROR);
                     return;
                 }
-
-                clienteSelecionado.adicionarFormaPagamento(novaForma);
 
                 Notification n = Notification.show("Forma de pagamento vinculada com sucesso!");
                 n.addThemeVariants(NotificationVariant.LUMO_SUCCESS);

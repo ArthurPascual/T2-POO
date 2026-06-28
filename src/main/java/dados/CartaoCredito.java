@@ -1,17 +1,17 @@
 package dados;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class CartaoCredito extends FormaPagamento {
     private String numero;
-    private Date validade;
+    private LocalDate validade;
 
-    public CartaoCredito(int cod, int diaVencimento, String numero, Date validade) {
-        super(cod, diaVencimento);
+    public CartaoCredito(int cod, int diaVencimento, Cliente cliente, String numero, LocalDate validade) {
+        super(cod, diaVencimento, cliente);
         this.numero = numero;
         this.validade = validade;
     }
 
     public String getNumero() { return this.numero; }
-    public Date getValidade() { return this.validade; }
+    public LocalDate getValidade() { return this.validade; }
 }
