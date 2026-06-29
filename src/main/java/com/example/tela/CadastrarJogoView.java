@@ -71,19 +71,5 @@ class CadastrarJogoView extends VerticalLayout {
       notificationSuccess.addThemeVariants(NotificationVariant.SUCCESS);
       
     });
-
-
-    btnSalvarDados.addClickListener(event -> {
-        // Dispara o método na classe principal
-        boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
-        
-        if (salvouComSucesso) {
-            Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
-            sucesso.addThemeVariants(NotificationVariant.SUCCESS);
-        } else {
-            Notification erro = Notification.show("Erro ao tentar salvar os arquivos.");
-            erro.addThemeVariants(NotificationVariant.ERROR);
-        }
-    });
   }
 }
