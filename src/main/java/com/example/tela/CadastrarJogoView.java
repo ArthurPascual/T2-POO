@@ -8,6 +8,7 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.IntegerField;
+import com.vaadin.flow.component.textfield.NumberField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -29,8 +30,8 @@ class CadastrarJogoView extends VerticalLayout {
     TextField txtCodigo = new TextField("Código do Jogo");
     TextField txtNome = new TextField("Nome do Jogo");
     IntegerField txtAno = new IntegerField("Ano do Jogo");
-    IntegerField txtValorDiario = new IntegerField("Valor Diário do Jogo");
-    
+    NumberField txtValorDiario = new NumberField("Valor Diário do Jogo");
+
     ComboBox<Categoria> comboCategoria = new ComboBox<>("Categoria");
     comboCategoria.setItems(Categoria.values());
 
