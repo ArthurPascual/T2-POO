@@ -46,7 +46,7 @@ class RelatorioJogosView extends VerticalLayout {
 
       tabelaJogos.addColumn(jogo -> jogo.getCategoria().name()).setHeader("Categoria");
 
-      tabelaJogos.addColumn(jogo -> jogo.getContrato() == null ? "Disponível" : "Alugado").setHeader("Status");
+      tabelaJogos.addColumn(jogo -> jogo.getContratos().isEmpty() ? "Disponível" : "Alugado").setHeader("Status");
 
       tabelaJogos.setItems(listaDeJogos);
       tabelaJogos.setWidthFull();
