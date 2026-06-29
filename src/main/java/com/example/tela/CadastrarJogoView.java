@@ -37,9 +37,7 @@ class CadastrarJogoView extends VerticalLayout {
 
     Button btnCadastrarJogo = new Button("Cadastrar Jogo");
 
-    Button btnSalvarDados = new Button("Salvar Todos os Dados");
-
-    add(txtCodigo, txtNome, txtAno, txtValorDiario, comboCategoria, btnCadastrarJogo, btnSalvarDados);
+    add(txtCodigo, txtNome, txtAno, txtValorDiario, comboCategoria, btnCadastrarJogo);
     btnCadastrarJogo.addClickListener(event -> {
       
 
