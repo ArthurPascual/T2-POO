@@ -8,14 +8,14 @@ public abstract class Cliente {
     private String nome;
     private String email;
     private List<FormaPagamento> formasPagamento;
-    private Contrato contrato;
+    private List<Contrato> contratos;
 
     public Cliente(int numero, String nome, String email) {
         this.numero = numero;
         this.nome = nome;
         this.email = email;
         this.formasPagamento = new ArrayList<>();
-        this.contrato = null;
+        this.contratos = new ArrayList<>();
     }
 
     public List<FormaPagamento> getFormasPagamento() {
@@ -27,12 +27,12 @@ public abstract class Cliente {
         this.formasPagamento.add(formaPagamento);
     }
 
-    public Contrato getContrato() {
-        return this.contrato;
+    public List<Contrato> getContratos() {
+        return new ArrayList<>(this.contratos);
     }
 
-    public void setContrato(Contrato contrato) {
-        this.contrato = contrato;
+    public void addContrato(Contrato contrato) {
+        this.contratos.add(contrato);
     }
 
     public int getNumero() {

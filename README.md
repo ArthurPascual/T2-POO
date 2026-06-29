@@ -69,7 +69,6 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 - [ ] Criar tela mostrar relatório de clientes
 - [ ] Criar tela carregar dados (de arquivo CSV)
 
-
 ## Etapa 8 (tudo numa tela só)
 
 - [ ] Criar opção de remover os dados de um determinado contrato na tela de relatório de contrato
