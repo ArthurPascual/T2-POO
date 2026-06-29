@@ -6,7 +6,7 @@ public class CartaoCredito extends FormaPagamento {
     private String numero;
     private LocalDate validade;
 
-    public CartaoCredito(int cod, LocalDate diaVencimento, String numero, LocalDate validade) {
+    public CartaoCredito(int cod, int diaVencimento, String numero, LocalDate validade) {
         super(cod, diaVencimento);
         this.numero = numero;
         this.validade = validade;
