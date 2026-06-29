@@ -2,8 +2,6 @@ package dados;
 
 import java.time.LocalDate;
 
-import catalogos.BancoContratos;
-
 public class Contrato {
     private int id;
     private LocalDate data;
