@@ -19,7 +19,7 @@ public class ACMESpiele {
     private BancoClientes bancoClientes;
     private BancoJogos bancoJogos;
     private BancoContratos bancoContratos;
-    private BancoFormaPagamento bancoFormaPagamento;
+    private BancoFormasPagamento bancoFormasPagamento;
 
     private Queue<Contrato> filaContratosTemporaria;
 
@@ -27,7 +27,7 @@ public class ACMESpiele {
         this.bancoClientes = new BancoClientes();
         this.bancoJogos = new BancoJogos();
         this.bancoContratos = new BancoContratos();
-        this.bancoFormaPagamento = new BancoFormaPagamento();
+        this.bancoFormasPagamento = new BancoFormasPagamento();
         this.filaContratosTemporaria = new LinkedList<>();
     }
 
