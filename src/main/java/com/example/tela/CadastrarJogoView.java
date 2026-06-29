@@ -36,7 +36,9 @@ class CadastrarJogoView extends VerticalLayout {
 
     Button btnCadastrarJogo = new Button("Cadastrar Jogo");
 
-    add(txtCodigo, txtNome, txtAno, txtValorDiario, comboCategoria, btnCadastrarJogo);
+    Button btnSalvarDados = new Button("Salvar Todos os Dados");
+
+    add(txtCodigo, txtNome, txtAno, txtValorDiario, comboCategoria, btnCadastrarJogo, btnSalvarDados);
     btnCadastrarJogo.addClickListener(event -> {
       
 
@@ -69,6 +71,20 @@ class CadastrarJogoView extends VerticalLayout {
       Notification notificationSuccess = Notification.show("Jogo cadastrado com sucesso!");
       notificationSuccess.addThemeVariants(NotificationVariant.SUCCESS);
       
+    });
+
+
+    btnSalvarDados.addClickListener(event -> {
+        // Dispara o método na classe principal
+        boolean salvouComSucesso = this.acmeSpiele.salvarDadosEmArquivo();
+        
+        if (salvouComSucesso) {
+            Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
+            sucesso.addThemeVariants(NotificationVariant.SUCCESS);
+        } else {
+            Notification erro = Notification.show("Erro ao tentar salvar os arquivos.");
+            erro.addThemeVariants(NotificationVariant.ERROR);
+        }
     });
   }
 }
