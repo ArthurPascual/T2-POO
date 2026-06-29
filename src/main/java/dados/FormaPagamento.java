@@ -1,5 +1,6 @@
 package dados;
 
+import java.time.LocalDate;
 
 public class FormaPagamento {
     private int cod;
@@ -12,7 +13,11 @@ public class FormaPagamento {
         this.cliente = cliente;
     }
 
-    public int getCod() { return this.cod; }
-    public int getDiaVencimento() { return this.diaVencimento; }
-    public Cliente getCliente() { return this.cliente; }
+    public int getCod() {
+        return this.cod;
+    }
+
+    public int getDiaVencimento() {
+        return this.diaVencimento;
+    }
 }

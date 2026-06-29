@@ -1,4 +1,9 @@
 package app;
+
+import dados.*;
+import catalogos.*;
+
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -65,17 +70,22 @@ public class ACMESpiele {
         return this.bancoClientes.getClientes();
     }
 
-    public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal, LocalDate dataValidade) {
-        FormaPagamento formaPagamento;
-        
-        if (dataValidade!= null) {
-            formaPagamento = new CartaoCredito(cod, diaVencimento, cliente, numeroPrincipal, dataValidade);
-        } else {
-            formaPagamento = new Pix(cod, diaVencimento, cliente, numeroPrincipal);
-        }
-        
-        return this.bancoFormasPagamento.cadastrarFormaPagamento(formaPagamento);
- 
+    public boolean cadastrarContrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo,
+            FormaPagamento formaPagamento) {
+        Contrato novoContrato = new Contrato(id, data, periodo, cliente, jogo, formaPagamento);
+        return bancoContratos.cadastrarContrato(novoContrato);
     }
 
+    public boolean cadastrarJogo(int codigo, String nome, int ano, double valorDiario, Categoria categoria) {
+        Jogo novoJogo = new Jogo(codigo, nome, ano, valorDiario, categoria);
+        return this.bancoJogos.cadastrarJogo(novoJogo);
+    }
+
+    public List<Jogo> getJogos() {
+        return this.bancoJogos.getJogos();
+    }
+
+    public List<Contrato> getContratos() {
+        return this.bancoContratos.getContratos();
+    }
 }

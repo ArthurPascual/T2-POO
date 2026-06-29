@@ -1,18 +1,18 @@
 package dados;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import catalogos.BancoContratos;
 
 public class Contrato {
     private int id;
-    private Date data;
+    private LocalDate data;
     private int periodo;
     private Cliente cliente;
     private Jogo jogo;
     private FormaPagamento formaPagamento;
 
-    public Contrato(int id, Date data, int periodo, Cliente cliente, Jogo jogo, FormaPagamento formaPagamento) {
+    public Contrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo, FormaPagamento formaPagamento) {
         this.id = id;
         this.data = data;
         this.periodo = periodo;
@@ -21,7 +21,7 @@ public class Contrato {
         this.formaPagamento = formaPagamento;
     }
 
-    public double calculcaValorFinal(BancoContratos bancoContratos) {
+    public double calculaValorFinal() {
         double valorFinal = this.jogo.getValorDiario();
 
         if (this.jogo.getCategoria() == Categoria.AVENTURA) {
@@ -38,16 +38,7 @@ public class Contrato {
             valorFinal -= this.jogo.getValorDiario() * 0.05;
         }
 
-        // Contagem de contratos do cliente
-        int quantidadeDeTodosOsContratos = 0;
-
-        // varre a lista com todos os contratos cadastrados, vendo se possui mais de um
-        // contrato por cliente
-        for (Contrato contrato : bancoContratos.getContratos()) {
-            if (contrato.getCliente().getNumero() == this.cliente.getNumero()) {
-                quantidadeDeTodosOsContratos++;
-            }
-        }
+        int quantidadeDeTodosOsContratos = this.cliente.getContratos().size();
 
         if (quantidadeDeTodosOsContratos > 2) {
             valorFinal -= valorFinal * 0.03;
@@ -60,7 +51,7 @@ public class Contrato {
         return this.id;
     }
 
-    public Date getData() {
+    public LocalDate getData() {
         return this.data;
     }
 

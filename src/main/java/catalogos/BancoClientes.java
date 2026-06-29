@@ -41,7 +41,8 @@ public class BancoClientes {
 
     // retornar lista de clientes cadastrados
     public List<Cliente> getClientes() {
-        return this.clientes;
+        List<Cliente> clientesAux = new ArrayList<>(this.clientes);
+        return clientesAux;
     }
 
 
