@@ -17,9 +17,11 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
+import dados.CartaoCredito;
 import dados.Cliente;
 import dados.FormaPagamento;
 import dados.Jogo;
+import dados.Pix;
 
 @Route(value = "cadastrar-contrato")
 @PageTitle("Cadastrar contrato")
@@ -89,19 +91,18 @@ class CadastrarContratoView extends VerticalLayout {
 
         this.gridFormasPagamento = new Grid<>(FormaPagamento.class, false);
         this.gridFormasPagamento.addColumn((FormaPagamento formaPagamento) -> {
-            if (formaPagamento instanceof dados.CartaoCredito) {
+            if (formaPagamento instanceof CartaoCredito) {
                 return "Cartão de crédito";
             }
 
-            if (formaPagamento instanceof dados.Pix) {
+            if (formaPagamento instanceof Pix) {
                 return "Pix";
             }
 
             return "Forma de pagamento desconhecida";
         }).setHeader("Tipo");
         this.gridFormasPagamento
-                .addColumn((FormaPagamento formaPagamento) -> formaPagamento.getDiaVencimento()
-                        .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                .addColumn((FormaPagamento formaPagamento) -> formaPagamento.getDiaVencimento())
                 .setHeader("Data de vencimento");
         this.gridFormasPagamento.addColumn((FormaPagamento formaPagamento) -> {
             if (formaPagamento instanceof dados.CartaoCredito) {

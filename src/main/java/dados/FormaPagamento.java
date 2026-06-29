@@ -4,9 +4,9 @@ import java.time.LocalDate;
 
 public class FormaPagamento {
     private int cod;
-    private LocalDate diaVencimento;
+    private int diaVencimento;
 
-    public FormaPagamento(int cod, LocalDate diaVencimento) {
+    public FormaPagamento(int cod, int diaVencimento) {
         this.cod = cod;
         this.diaVencimento = diaVencimento;
     }
@@ -15,7 +15,7 @@ public class FormaPagamento {
         return this.cod;
     }
 
-    public LocalDate getDiaVencimento() {
+    public int getDiaVencimento() {
         return this.diaVencimento;
     }
 }
