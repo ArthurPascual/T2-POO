@@ -49,12 +49,21 @@ public class ACMESpiele {
     }
 
     public List<Cliente> getClientes() {
-        return bancoClientes.getClientes();
+        return this.bancoClientes.getClientes();
     }
 
     public boolean cadastrarContrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo,
             FormaPagamento formaPagamento) {
         Contrato novoContrato = new Contrato(id, data, periodo, cliente, jogo, formaPagamento);
         return bancoContratos.cadastrarContrato(novoContrato);
+    }
+
+    public boolean cadastrarJogo(int codigo, String nome, int ano, double valorDiario, Categoria categoria) {
+        Jogo novoJogo = new Jogo(codigo, nome, ano, valorDiario, categoria);
+        return this.bancoJogos.cadastrarJogo(novoJogo);
+    }
+
+    public List<Jogo> getJogos() {
+        return this.bancoJogos.getJogos();
     }
 }
