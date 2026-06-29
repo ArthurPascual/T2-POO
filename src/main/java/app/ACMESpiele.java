@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import catalogos.BancoClientes;
 import catalogos.BancoContratos;
 import catalogos.BancoJogos;
-import catalogos.BancoFormaPagamento;
+import catalogos.BancoFormasPagamento;
 import dados.CartaoCredito;
 import dados.Categoria;
 import dados.Cliente;
