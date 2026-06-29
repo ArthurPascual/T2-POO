@@ -5,10 +5,12 @@ import java.time.LocalDate;
 public class FormaPagamento {
     private int cod;
     private int diaVencimento;
+    private Cliente cliente;
 
-    public FormaPagamento(int cod, int diaVencimento) {
+    public FormaPagamento(int cod, int diaVencimento, Cliente cliente) {
         this.cod = cod;
         this.diaVencimento = diaVencimento;
+        this.cliente = cliente;
     }
 
     public int getCod() {

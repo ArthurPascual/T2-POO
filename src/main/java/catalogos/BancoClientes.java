@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dados.Cliente;
-
 public class BancoClientes {
     private List<Cliente> clientes;
 
@@ -45,4 +44,6 @@ public class BancoClientes {
         List<Cliente> clientesAux = new ArrayList<>(this.clientes);
         return clientesAux;
     }
+
+
 }
