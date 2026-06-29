@@ -5,10 +5,10 @@ import java.util.List;
 
 import dados.FormaPagamento;
 
-public class BancoFormaPagamento {
+public class BancoFormasPagamento {
     private List<FormaPagamento> formasPagamento;
 
-    public BancoFormaPagamento() {
+    public BancoFormasPagamento() {
         this.formasPagamento = new ArrayList<>();
     }
 
