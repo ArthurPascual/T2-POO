@@ -66,4 +66,8 @@ public class ACMESpiele {
     public List<Jogo> getJogos() {
         return this.bancoJogos.getJogos();
     }
+
+    public List<Contrato> getContratos() {
+        return this.bancoContratos.getContratos();
+    }
 }

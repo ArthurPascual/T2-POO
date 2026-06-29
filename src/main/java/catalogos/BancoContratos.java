@@ -58,6 +58,7 @@ public class BancoContratos {
 
     // retorna lista de contratos cadastrados
     public List<Contrato> getContratos() {
-        return this.contratos;
+        List<Contrato> contratosAux = new ArrayList<>(this.contratos);
+        return contratosAux;
     }
 }
