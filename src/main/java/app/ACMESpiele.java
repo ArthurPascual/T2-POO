@@ -7,14 +7,13 @@ import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-import java.time.LocalDate;
 
 import org.springframework.stereotype.Component;
 
 import catalogos.BancoClientes;
 import catalogos.BancoContratos;
 import catalogos.BancoJogos;
-import catalogos.BancoFormasPagamento;
+import catalogos.BancoFormaPagamento;
 import dados.CartaoCredito;
 import dados.Categoria;
 import dados.Cliente;
@@ -30,7 +29,6 @@ public class ACMESpiele {
     private BancoJogos bancoJogos;
     private BancoContratos bancoContratos;
     private BancoFormasPagamento bancoFormasPagamento;
-    
 
     private Queue<Contrato> filaContratosTemporaria;
 
@@ -88,4 +86,18 @@ public class ACMESpiele {
     public List<Contrato> getContratos() {
         return this.bancoContratos.getContratos();
     }
+
+    public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal,
+            LocalDate dataValidade) {
+        FormaPagamento formaPagamento;
+
+        if (dataValidade != null) {
+            formaPagamento = new CartaoCredito(cod, diaVencimento, cliente, numeroPrincipal, dataValidade);
+        } else {
+            formaPagamento = new Pix(cod, diaVencimento, cliente, numeroPrincipal);
+        }
+
+        return this.bancoFormasPagamento.cadastrarFormaPagamento(formaPagamento);
+    }
+
 }
