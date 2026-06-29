@@ -1,5 +1,6 @@
 package dados;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,11 +21,42 @@ public class Jogo {
         this.contratos = new ArrayList<Contrato>();
     }
 
-    public int getCodigo() { return this.codigo; }
-    public String getNome() { return this.nome; }
-    public int getAno() { return this.ano; }
-    public double getValorDiario() { return this.valorDiario; }
-    public Categoria getCategoria() { return this.categoria; }
-    public List<Contrato> getContratos() { return this.contratos; }
+    public int getCodigo() {
+        return this.codigo;
+    }
 
+    public String getNome() {
+        return this.nome;
+    }
+
+    public int getAno() {
+        return this.ano;
+    }
+
+    public double getValorDiario() {
+        return this.valorDiario;
+    }
+
+    public Categoria getCategoria() {
+        return this.categoria;
+    }
+
+    public List<Contrato> getContratos() {
+        List<Contrato> contratosAux = new ArrayList<>(this.contratos);
+        return contratosAux;
+    }
+
+    public void addContrato(Contrato contrato) {
+        this.contratos.add(contrato);
+    }
+
+    public boolean estaContratado() {
+        for (Contrato contrato : this.contratos) {
+            if (contrato.getData().plusDays(contrato.getPeriodo()).isAfter(LocalDate.now())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

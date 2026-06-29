@@ -1,26 +1,30 @@
 package dados;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Cliente {
     private int numero;
     private String nome;
     private String email;
-    private FormaPagamento formaPagamento;
+    private List<FormaPagamento> formasPagamento;
     private Contrato contrato;
 
     public Cliente(int numero, String nome, String email) {
         this.numero = numero;
         this.nome = nome;
         this.email = email;
-        this.formaPagamento = null;
+        this.formasPagamento = new ArrayList<>();
         this.contrato = null;
     }
 
-    public FormaPagamento getFormaPagamento() {
-        return this.formaPagamento;
+    public List<FormaPagamento> getFormasPagamento() {
+        List<FormaPagamento> formasPagamentoAux = new ArrayList<>(this.formasPagamento);
+        return formasPagamentoAux;
     }
 
-    public void setFormaPagamento(FormaPagamento formaPagamento) {
-        this.formaPagamento = formaPagamento;
+    public void addFormaPagamento(FormaPagamento formaPagamento) {
+        this.formasPagamento.add(formaPagamento);
     }
 
     public Contrato getContrato() {
