@@ -4,6 +4,7 @@ import dados.*;
 import catalogos.*;
 
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 import org.springframework.stereotype.Component;
@@ -44,5 +45,14 @@ public class ACMESpiele {
         }
 
         return bancoClientes.cadastrarCliente(novoCliente);
+    }
+
+    public boolean cadastrarJogo(int codigo, String nome, int ano, double valorDiario, Categoria categoria) {
+        Jogo novoJogo = new Jogo(codigo, nome, ano, valorDiario, categoria);
+        return this.bancoJogos.cadastrarJogo(novoJogo);
+    }
+
+    public List<Jogo> getJogos() {
+        return this.bancoJogos.getJogos();
     }
 }
