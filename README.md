@@ -55,11 +55,11 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 - [x] Criar tela cadastrar cliente
 - [x] Criar tela cadastrar contrato
 - [x] Mostrar relatório de contratos
-- [ ] Criar tela finalizar sistema
+- [x] Criar tela finalizar sistema
 
 ### Arthur
 
-- [ ] Criar tela cadastrar jogo
+- [x] Criar tela cadastrar jogo
 - [ ] Criar tela mostrar relatório de jogos
 - [ ] Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
 
