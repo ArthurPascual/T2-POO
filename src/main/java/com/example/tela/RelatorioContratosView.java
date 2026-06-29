@@ -71,6 +71,10 @@ class RelatorioContratosView extends VerticalLayout {
 
         gridContratos.setEmptyStateText(
                 "Você ainda não possui contratos cadastrados. Cadastre um contrato para poder visualizar o relatório.");
+        gridContratos.addColumn(
+                (Contrato contrato) -> String.valueOf(
+                        contrato.calculaValorFinal()))
+                .setHeader("Valor total do contrato");
 
         gridContratos.setItems(this.acmeSpiele.getContratos());
         add(gridContratos);

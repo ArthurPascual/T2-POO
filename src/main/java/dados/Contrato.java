@@ -21,7 +21,7 @@ public class Contrato {
         this.formaPagamento = formaPagamento;
     }
 
-    public double calculcaValorFinal(BancoContratos bancoContratos) {
+    public double calculaValorFinal() {
         double valorFinal = this.jogo.getValorDiario();
 
         if (this.jogo.getCategoria() == Categoria.AVENTURA) {
@@ -38,16 +38,7 @@ public class Contrato {
             valorFinal -= this.jogo.getValorDiario() * 0.05;
         }
 
-        // Contagem de contratos do cliente
-        int quantidadeDeTodosOsContratos = 0;
-
-        // varre a lista com todos os contratos cadastrados, vendo se possui mais de um
-        // contrato por cliente
-        for (Contrato contrato : bancoContratos.getContratos()) {
-            if (contrato.getCliente().getNumero() == this.cliente.getNumero()) {
-                quantidadeDeTodosOsContratos++;
-            }
-        }
+        int quantidadeDeTodosOsContratos = this.cliente.getContratos().size();
 
         if (quantidadeDeTodosOsContratos > 2) {
             valorFinal -= valorFinal * 0.03;
