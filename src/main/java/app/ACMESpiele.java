@@ -14,8 +14,6 @@ import java.time.LocalDate;
 
 import org.springframework.stereotype.Component;
 
-import catalogos.BancoFormaPagamento;
-
 @Component
 public class ACMESpiele {
     private BancoClientes bancoClientes;
@@ -57,7 +55,7 @@ public class ACMESpiele {
         return bancoClientes.cadastrarCliente(novoCliente);
     }
 
-    public boolean salvarDadosEmArquivo() {
+    public boolean salvarDadosJogosEmArquivo() {
         try (PrintWriter writer = new PrintWriter(new FileWriter("JOGOSINICIAL.csv"))) {
             
             // Escreve o cabeçalho das colunas separadas por ponto e vírgula

@@ -77,7 +77,7 @@ class CadastrarJogoView extends VerticalLayout {
 
     btnSalvarDados.addClickListener(event -> {
         // Dispara o método na classe principal
-        boolean salvouComSucesso = this.acmeSpiele.salvarDadosEmArquivo();
+        boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
         
         if (salvouComSucesso) {
             Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
