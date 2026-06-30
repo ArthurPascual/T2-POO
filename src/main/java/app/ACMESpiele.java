@@ -36,14 +36,11 @@ public class ACMESpiele {
     private BancoFormasPagamento bancoFormasPagamento;
     private Scanner leituraDeArquivo = new Scanner(System.in);
 
-    private Queue<Contrato> filaContratosTemporaria;
-
     public ACMESpiele() {
         this.bancoClientes = new BancoClientes();
         this.bancoJogos = new BancoJogos();
         this.bancoContratos = new BancoContratos();
         this.bancoFormasPagamento = new BancoFormasPagamento();
-        this.filaContratosTemporaria = new LinkedList<>();
     }
 
     public void inicializar() {
@@ -51,10 +48,13 @@ public class ACMESpiele {
     }
 
     public void carregarArquivosIniciais() {
-        while (!filaContratosTemporaria.isEmpty()) {
-            Contrato contratoValido = filaContratosTemporaria.poll();
-            bancoContratos.cadastrarContrato(contratoValido);
-        }
+        carregarDadosDeArquivo("CLIENTESINICIAL", "Clientes");
+
+        carregarDadosDeArquivo("JOGOSINICIAL", "Jogos");
+
+        carregarDadosDeArquivo("FORMASPAGAMENTOINICIAL", "Formas de Pagamento");
+
+        carregarDadosDeArquivo("CONTRATOSINICIAL", "Contratos");
 
         // carregarDadosMockados();
     }
@@ -277,6 +277,7 @@ public class ACMESpiele {
                 }
             } else if (nomeBancoDestino.equals("Contratos")) {
                 leituraDeArquivo.nextLine();
+                Queue<Contrato> filaContratosAux = new LinkedList<Contrato>();
 
                 while (leituraDeArquivo.hasNextLine()) {
                     String linha = leituraDeArquivo.nextLine();
@@ -303,7 +304,16 @@ public class ACMESpiele {
                         return false;
                     }
 
+                    Contrato novoContrato = new Contrato(id, dataInicio, periodo, cliente, jogo, formaPagamento);
+                    filaContratosAux.offer(novoContrato);
+
                     cadastrarContrato(id, dataInicio, periodo, cliente, jogo, formaPagamento);
+                }
+
+                while (!filaContratosAux.isEmpty()) {
+                    Contrato contrato = filaContratosAux.poll();
+                    cadastrarContrato(contrato.getId(), contrato.getData(), contrato.getPeriodo(),
+                            contrato.getCliente(), contrato.getJogo(), contrato.getFormaPagamento());
                 }
             } else {
                 System.out.println("Banco de dados destino inválido: " + nomeBancoDestino);
