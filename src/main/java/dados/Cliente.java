@@ -61,4 +61,5 @@ public abstract class Cliente {
 
     public abstract String descrever();
 
+    public abstract String getDocumento();
 }

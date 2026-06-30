@@ -8,10 +8,6 @@ public class Individual extends Cliente {
         this.cpf = cpf;
     }
 
-    public String getCpf() {
-        return this.cpf;
-    }
-
     public void setCpf(String cpf) {
         this.cpf = cpf;
     }
@@ -19,5 +15,10 @@ public class Individual extends Cliente {
     @Override
     public String descrever() {
         return getNumero() + ";" + getNome() + ";" + getEmail() + ";" + this.cpf;
+    }
+
+    @Override
+    public String getDocumento() {
+        return this.cpf;
     }
 }

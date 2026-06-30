@@ -161,7 +161,36 @@ public class ACMESpiele {
 
     public boolean salvarDadosEmArquivo(String nomeArquivo) {
         salvarDadosJogosEmArquivo(nomeArquivo);
+        salvarDadosClientesEmArquivo(nomeArquivo);
         return true;
+    }
+
+    private boolean salvarDadosClientesEmArquivo(String nomeArquivo) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo + " - Clientes.csv"))) {
+
+            writer.println("Numero;Nome;E-mail;CPF/CNPJ;Nome fantasia");
+
+            for (Cliente cliente : this.bancoClientes.getClientes()) {
+                String nomeFantasia = "";
+                if (cliente instanceof Corporativo) {
+                    nomeFantasia = ";";
+                    nomeFantasia += ((Corporativo) cliente).getNomeFantasia();
+                }
+
+                writer.println(cliente.getNumero() + ";" + cliente.getNome() + ";" + cliente.getEmail() + ";"
+                        + cliente.getDocumento() + nomeFantasia);
+            }
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar o arquivo de jogos: " + e.getMessage());
+            // Se algo der errado, retorna falso para a tela
+            return false;
+        } catch (Exception e) {
+            System.out.println("Erro inesperado: " + e.getMessage());
+            return false;
+        }
     }
 
     private boolean salvarDadosJogosEmArquivo(String nomeArquivo) {
