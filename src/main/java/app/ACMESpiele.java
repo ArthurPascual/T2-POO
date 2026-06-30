@@ -157,7 +157,7 @@ public class ACMESpiele {
             novoCliente = new Individual(numero, nome, email, cpfCnpj);
         }
 
-        return bancoClientes.cadastrarCliente(novoCliente);
+        return this.bancoClientes.cadastrarCliente(novoCliente);
     }
 
     public List<Cliente> getClientes() {
@@ -167,7 +167,7 @@ public class ACMESpiele {
     public boolean cadastrarContrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo,
             FormaPagamento formaPagamento) {
         Contrato novoContrato = new Contrato(id, data, periodo, cliente, jogo, formaPagamento);
-        return bancoContratos.cadastrarContrato(novoContrato);
+        return this.bancoContratos.cadastrarContrato(novoContrato);
     }
 
     public boolean cadastrarJogo(int codigo, String nome, int ano, double valorDiario, Categoria categoria) {
