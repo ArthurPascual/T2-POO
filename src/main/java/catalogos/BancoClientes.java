@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dados.Cliente;
+import dados.Contrato;
 
 public class BancoClientes {
     private List<Cliente> clientes;
@@ -28,6 +29,24 @@ public class BancoClientes {
         this.clientes.sort((c1, c2) -> Integer.compare(c1.getNumero(), c2.getNumero()));
 
         return true;
+    }
+
+    public List<Cliente> getClientesMaiorMontanteContratos() {
+        List<Cliente> clientesMaiorMontanteContratos = new ArrayList<>();
+        double maiorMontanteContratos = 0.0;
+
+        for (Cliente cliente : this.clientes) {
+            double montanteContratos = cliente.getMontanteContratos();
+            if (montanteContratos > maiorMontanteContratos) {
+                maiorMontanteContratos = montanteContratos;
+                clientesMaiorMontanteContratos.clear();
+                clientesMaiorMontanteContratos.add(cliente);
+            } else if (montanteContratos == maiorMontanteContratos) {
+                clientesMaiorMontanteContratos.add(cliente);
+            }
+        }
+
+        return clientesMaiorMontanteContratos;
     }
 
     public Cliente getCliente(int numero) {

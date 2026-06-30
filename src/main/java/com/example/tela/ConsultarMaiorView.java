@@ -12,6 +12,8 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
+import dados.Cliente;
+import dados.Contrato;
 import dados.Jogo;
 
 @Route(value = "consultar-maior")
@@ -26,13 +28,44 @@ class ConsultarMaiorView extends VerticalLayout {
 
         renderJogosMaiorValorDiario();
         renderContratoMaiorValorFinal();
+        renderClientesMaiorMontanteContratos();
+    }
+
+    private void renderClientesMaiorMontanteContratos() {
+        H2 title = new H2("Cliente com Maior Montante em Contratos");
+        add(title);
+
+        List<Cliente> clientesMaiorMontanteContratos = this.acmeSpiele.getClientesMaiorMontanteContratos();
+
+        if (clientesMaiorMontanteContratos.isEmpty()) {
+            Text message = new Text("Nenhum cliente cadastrado.");
+            add(message);
+            return;
+        }
+
+        for (Cliente cliente : clientesMaiorMontanteContratos) {
+            Hr separator = new Hr();
+            separator.getStyle().set("background-color", "gray");
+            separator.getStyle().set("width", "100%");
+            separator.getStyle().set("height", "1px");
+            Paragraph mensagemNumero = new Paragraph("Número: " + cliente.getNumero());
+            mensagemNumero.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemNome = new Paragraph("Nome: " + cliente.getNome());
+            mensagemNome.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemEmail = new Paragraph("Email: " + cliente.getEmail());
+            mensagemEmail.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemMontanteContratos = new Paragraph(
+                    "Montante em Contratos: " + cliente.getMontanteContratos());
+            mensagemMontanteContratos.getStyle().set("margin", "0 0 0.5rem");
+            add(mensagemNumero, mensagemNome, mensagemEmail, mensagemMontanteContratos, separator);
+        }
     }
 
     private void renderContratoMaiorValorFinal() {
         H2 title = new H2("Contrato com Maior Valor Final");
         add(title);
 
-        List<dados.Contrato> contratosMaiorValorFinal = this.acmeSpiele.getContratosMaiorValorFinal();
+        List<Contrato> contratosMaiorValorFinal = this.acmeSpiele.getContratosMaiorValorFinal();
 
         if (contratosMaiorValorFinal.isEmpty()) {
             Text message = new Text("Nenhum contrato cadastrado.");
@@ -40,7 +73,7 @@ class ConsultarMaiorView extends VerticalLayout {
             return;
         }
 
-        for (dados.Contrato contrato : contratosMaiorValorFinal) {
+        for (Contrato contrato : contratosMaiorValorFinal) {
             Hr separator = new Hr();
             separator.getStyle().set("background-color", "gray");
             separator.getStyle().set("width", "100%");
