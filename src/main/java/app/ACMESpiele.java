@@ -103,7 +103,44 @@ public class ACMESpiele {
     public boolean salvarDadosEmArquivo(String nomeArquivo) {
         salvarDadosJogosEmArquivo(nomeArquivo);
         salvarDadosClientesEmArquivo(nomeArquivo);
+        salvarDadosFormasPagamentoEmArquivo(nomeArquivo);
         return true;
+    }
+
+    private boolean salvarDadosFormasPagamentoEmArquivo(String nomeArquivo) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo + " - FormasPagamento.csv"))) {
+
+            writer.println(
+                    "Codigo;Dia de vencimento;Número do cliente;Nome do cliente;E-mail do cliente;Número ou chave;Data de validade");
+
+            for (FormaPagamento formaPagamento : this.bancoFormasPagamento.getFormasPagamento()) {
+                String numeroOuChave = "";
+                String dataValidade = "";
+
+                if (formaPagamento instanceof CartaoCredito) {
+                    numeroOuChave = ";";
+                    numeroOuChave += ((CartaoCredito) formaPagamento).getNumero();
+                    dataValidade = ";";
+                    dataValidade += ((CartaoCredito) formaPagamento).getValidade().toString();
+                } else if (formaPagamento instanceof Pix) {
+                    numeroOuChave = ";";
+                    numeroOuChave += ((Pix) formaPagamento).getChave();
+                }
+
+                writer.println(formaPagamento.getCod() + ";" + formaPagamento.getDiaVencimento() + ";"
+                        + formaPagamento.getCliente().getNumero() + ";" + formaPagamento.getCliente().getNome() + ";"
+                        + formaPagamento.getCliente().getEmail() + numeroOuChave + dataValidade);
+            }
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar o arquivo de formas de pagamento: " + e.getMessage());
+            return false;
+        } catch (Exception e) {
+            System.out.println("Erro inesperado: " + e.getMessage());
+            return false;
+        }
     }
 
     private boolean salvarDadosClientesEmArquivo(String nomeArquivo) {
