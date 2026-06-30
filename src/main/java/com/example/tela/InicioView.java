@@ -6,6 +6,7 @@ import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -21,12 +22,24 @@ class InicioView extends VerticalLayout {
     InicioView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
 
+        TabSheet salvarDadosTab = new TabSheet();
+        salvarDadosTab.add("Salvar Dados", renderSalvarDadosTab());
+        salvarDadosTab.add("Carregar Dados", renderCarregarDadosTab());
+        salvarDadosTab.setWidthFull();
+
+        add(salvarDadosTab);
+    }
+
+    public Button renderCarregarDadosTab() {
+        Button btnSalvarDados = new Button("Salvar Dados");
+        return btnSalvarDados;
+    }
+
+    public VerticalLayout renderSalvarDadosTab() {
         H1 title = new H1("Salvar dados inseridos");
         add(title);
 
         Button btnSalvarDados = new Button("Salvar Dados");
-
-        add(btnSalvarDados);
 
         btnSalvarDados.addClickListener(event -> {
             boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
@@ -39,5 +52,10 @@ class InicioView extends VerticalLayout {
                 erro.addThemeVariants(NotificationVariant.ERROR);
             }
         });
+
+        VerticalLayout layout = new VerticalLayout();
+        layout.add(title, btnSalvarDados);
+
+        return layout;
     }
 }
