@@ -35,11 +35,10 @@ public class BancoContratos {
         return true;
     }
 
-    // remove contrato pelo id
     public boolean removerContrato(int id) {
-        for (Contrato c : contratos) {
-            if (c.getId() == id) {
-                contratos.remove(c);
+        for (Contrato contrato : contratos) {
+            if (contrato.getId() == id) {
+                contratos.remove(contrato);
                 return true;
             }
         }

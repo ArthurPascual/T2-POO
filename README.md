@@ -71,8 +71,8 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 ## Etapa 8 (tudo numa tela só)
 
-- [ ] Criar opção de remover os dados de um determinado contrato na tela de relatório de contrato
-- [ ] Criar opção para alterar os dados de um determinado cliente na tela de relatório de cliente
+- [x] Criar opção de remover os dados de um determinado contrato na tela de relatório de contrato
+- [ ] ~~Criar opção para alterar os dados de um determinado cliente na tela de relatório de cliente~~
 
 ## Etapa 9
 
@@ -80,6 +80,10 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 - [ ] Criar botão para consultar jogo com maior valor diário
 - [ ] Criar botão para consultar contrato com maior valor final
 - [ ] Criar botão para consultar cliente com maior montante de contrato
+
+## Etapa 10 bugs
+
+- [ ] Tá permitindo cadastrar jogo com codigo repetido
 
 # Observações
 

@@ -187,6 +187,10 @@ public class ACMESpiele {
         return this.bancoFormasPagamento.getFormasPagamento();
     }
 
+    public boolean removerContrato(int id) {
+        return this.bancoContratos.removerContrato(id);
+    }
+
     public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal,
             LocalDate dataValidade) {
         FormaPagamento formaPagamento;
