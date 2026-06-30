@@ -65,8 +65,8 @@ public class ACMESpiele {
         return bancoClientes.cadastrarCliente(novoCliente);
     }
 
-    public boolean salvarDadosJogosEmArquivo() {
-        try (PrintWriter writer = new PrintWriter(new FileWriter("JOGOSINICIAL.csv"))) {
+    public boolean salvarDadosJogosEmArquivo(String nomeArquivo) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo + ".csv"))) {
 
             writer.println("Codigo;Nome;Ano;ValorDiario;Categoria");
 

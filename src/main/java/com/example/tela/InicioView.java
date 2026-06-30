@@ -7,6 +7,7 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
+import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -30,19 +31,23 @@ class InicioView extends VerticalLayout {
         add(salvarDadosTab);
     }
 
-    public Button renderCarregarDadosTab() {
-        Button btnSalvarDados = new Button("Salvar Dados");
-        return btnSalvarDados;
+    public VerticalLayout renderCarregarDadosTab() {
+        VerticalLayout layout = new VerticalLayout();
+        return layout;
     }
 
     public VerticalLayout renderSalvarDadosTab() {
         H1 title = new H1("Salvar dados inseridos");
         add(title);
 
+        TextField campoNomeArquivo = new TextField("Nome do arquivo");
+        campoNomeArquivo.setRequired(true);
+        add(campoNomeArquivo);
+
         Button btnSalvarDados = new Button("Salvar Dados");
 
         btnSalvarDados.addClickListener(event -> {
-            boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
+            boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo(campoNomeArquivo.getValue());
 
             if (salvouComSucesso) {
                 Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
@@ -54,7 +59,7 @@ class InicioView extends VerticalLayout {
         });
 
         VerticalLayout layout = new VerticalLayout();
-        layout.add(title, btnSalvarDados);
+        layout.add(title, campoNomeArquivo, btnSalvarDados);
 
         return layout;
     }
