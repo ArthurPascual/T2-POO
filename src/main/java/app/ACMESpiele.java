@@ -97,7 +97,18 @@ public class ACMESpiele {
             formaPagamento = new Pix(cod, diaVencimento, cliente, numeroPrincipal);
         }
 
-        return this.bancoFormasPagamento.cadastrarFormaPagamento(formaPagamento);
+        boolean formaPagamentoCadastradaBancoFormasPagamento = this.bancoFormasPagamento
+                .cadastrarFormaPagamento(formaPagamento);
+        if (!formaPagamentoCadastradaBancoFormasPagamento) {
+            return false;
+        }
+
+        boolean formaPagamentoCadastradaCliente = cliente.addFormaPagamento(formaPagamento);
+        if (!formaPagamentoCadastradaCliente) {
+            return false;
+        }
+
+        return true;
     }
 
     public boolean salvarDadosEmArquivo(String nomeArquivo) {
