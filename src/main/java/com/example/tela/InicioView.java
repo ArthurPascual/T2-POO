@@ -1,16 +1,45 @@
 package com.example.tela;
 
 import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+
+import app.ACMESpiele;
 
 @Route(value = "")
 @PageTitle("ACME Spiele")
 @Menu(order = 0, icon = "vaadin:home", title = "Início")
 
 class InicioView extends VerticalLayout {
-  InicioView() {
+  private ACMESpiele acmeSpiele;
 
+  InicioView(ACMESpiele acmeSpiele) {
+    this.acmeSpiele = acmeSpiele;
+
+    H1 title = new H1("Salvar dados inseridos");
+    add(title);
+
+    Button btnSalvarDados = new Button("Salvar Dados");
+
+    add(btnSalvarDados);
+
+    // Lógica para salvar os dados
+    btnSalvarDados.addClickListener(event -> {
+      boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
+
+      if (salvouComSucesso) {
+            Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
+            sucesso.addThemeVariants(NotificationVariant.SUCCESS);
+        } else {
+            Notification erro = Notification.show("Erro ao tentar salvar os arquivos.");
+            erro.addThemeVariants(NotificationVariant.ERROR);
+        }
+    
+    });
   }
 }
