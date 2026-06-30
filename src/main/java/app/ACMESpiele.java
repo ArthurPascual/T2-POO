@@ -1,8 +1,5 @@
 package app;
 
-import dados.*;
-import catalogos.*;
-
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -10,9 +7,22 @@ import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-import java.time.LocalDate;
 
 import org.springframework.stereotype.Component;
+
+import catalogos.BancoClientes;
+import catalogos.BancoContratos;
+import catalogos.BancoJogos;
+import dados.CartaoCredito;
+import dados.Categoria;
+import dados.Cliente;
+import dados.Contrato;
+import dados.Corporativo;
+import dados.FormaPagamento;
+import dados.Individual;
+import dados.Jogo;
+import dados.Pix;
+import catalogos.BancoFormasPagamento;
 
 @Component
 public class ACMESpiele {
@@ -57,25 +67,21 @@ public class ACMESpiele {
 
     public boolean salvarDadosJogosEmArquivo() {
         try (PrintWriter writer = new PrintWriter(new FileWriter("JOGOSINICIAL.csv"))) {
-            
-            // Escreve o cabeçalho das colunas separadas por ponto e vírgula
+
             writer.println("Codigo;Nome;Ano;ValorDiario;Categoria");
-            
+
             // Percorre a lista de jogos cadastrados e escreve linha por linha
-            for (dados.Jogo jogo : this.getJogos()) {
-                writer.println(jogo.getCodigo() + ";" + 
-                               jogo.getNome() + ";" + 
-                               jogo.getAno() + ";" + 
-                               jogo.getValorDiario() + ";" + 
-                               jogo.getCategoria().name());
+            for (Jogo jogo : this.getJogos()) {
+                writer.println(jogo.getCodigo() + ";" + jogo.getNome() + ";" + jogo.getAno() + ";"
+                        + jogo.getValorDiario() + ";" + jogo.getCategoria().name());
             }
-            
-            return true; 
-            
+
+            return true;
+
         } catch (IOException e) {
             System.out.println("Erro ao salvar o arquivo de jogos: " + e.getMessage());
             // Se algo der errado, retorna falso para a tela
-            return false; 
+            return false;
         }
     }
 

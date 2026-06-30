@@ -16,30 +16,28 @@ import app.ACMESpiele;
 @Menu(order = 0, icon = "vaadin:home", title = "Início")
 
 class InicioView extends VerticalLayout {
-  private ACMESpiele acmeSpiele;
+    private ACMESpiele acmeSpiele;
 
-  InicioView(ACMESpiele acmeSpiele) {
-    this.acmeSpiele = acmeSpiele;
+    InicioView(ACMESpiele acmeSpiele) {
+        this.acmeSpiele = acmeSpiele;
 
-    H1 title = new H1("Salvar dados inseridos");
-    add(title);
+        H1 title = new H1("Salvar dados inseridos");
+        add(title);
 
-    Button btnSalvarDados = new Button("Salvar Dados");
+        Button btnSalvarDados = new Button("Salvar Dados");
 
-    add(btnSalvarDados);
+        add(btnSalvarDados);
 
-    // Lógica para salvar os dados
-    btnSalvarDados.addClickListener(event -> {
-      boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
+        btnSalvarDados.addClickListener(event -> {
+            boolean salvouComSucesso = this.acmeSpiele.salvarDadosJogosEmArquivo();
 
-      if (salvouComSucesso) {
-            Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
-            sucesso.addThemeVariants(NotificationVariant.SUCCESS);
-        } else {
-            Notification erro = Notification.show("Erro ao tentar salvar os arquivos.");
-            erro.addThemeVariants(NotificationVariant.ERROR);
-        }
-    
-    });
-  }
+            if (salvouComSucesso) {
+                Notification sucesso = Notification.show("Dados salvos com sucesso no arquivo!");
+                sucesso.addThemeVariants(NotificationVariant.SUCCESS);
+            } else {
+                Notification erro = Notification.show("Erro ao tentar salvar os arquivos.");
+                erro.addThemeVariants(NotificationVariant.ERROR);
+            }
+        });
+    }
 }
