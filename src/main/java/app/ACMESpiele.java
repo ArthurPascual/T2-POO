@@ -187,6 +187,22 @@ public class ACMESpiele {
         return this.bancoFormasPagamento.getFormasPagamento();
     }
 
+    public boolean removerContrato(int id) {
+        return this.bancoContratos.removerContrato(id);
+    }
+
+    public List<Jogo> getJogosMaiorValorDiario() {
+        return this.bancoJogos.getJogosMaiorValorDiario();
+    }
+
+    public List<Contrato> getContratosMaiorValorFinal() {
+        return this.bancoContratos.getContratosMaiorValorFinal();
+    }
+
+    public List<Cliente> getClientesMaiorMontanteContratos() {
+        return this.bancoClientes.getClientesMaiorMontanteContratos();
+    }
+
     public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal,
             LocalDate dataValidade) {
         FormaPagamento formaPagamento;

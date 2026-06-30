@@ -35,15 +35,32 @@ public class BancoContratos {
         return true;
     }
 
-    // remove contrato pelo id
     public boolean removerContrato(int id) {
-        for (Contrato c : contratos) {
-            if (c.getId() == id) {
-                contratos.remove(c);
+        for (Contrato contrato : contratos) {
+            if (contrato.getId() == id) {
+                contratos.remove(contrato);
                 return true;
             }
         }
         return false;
+    }
+
+    public List<Contrato> getContratosMaiorValorFinal() {
+        List<Contrato> contratosMaiorValorFinal = new ArrayList<>();
+        double maiorValorFinal = 0.0;
+
+        for (Contrato contrato : contratos) {
+            double valorFinal = contrato.getValorFinal();
+            if (valorFinal > maiorValorFinal) {
+                maiorValorFinal = valorFinal;
+                contratosMaiorValorFinal.clear();
+                contratosMaiorValorFinal.add(contrato);
+            } else if (valorFinal == maiorValorFinal) {
+                contratosMaiorValorFinal.add(contrato);
+            }
+        }
+
+        return contratosMaiorValorFinal;
     }
 
     // pesquisar contrato pelo id

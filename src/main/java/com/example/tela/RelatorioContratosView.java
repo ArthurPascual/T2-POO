@@ -1,8 +1,11 @@
 package com.example.tela;
 
 import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -18,6 +21,8 @@ import dados.Pix;
 
 class RelatorioContratosView extends VerticalLayout {
     private ACMESpiele acmeSpiele;
+    private Contrato contratoSelecionado;
+    Grid<Contrato> gridContratos;
 
     RelatorioContratosView(ACMESpiele acmeSpiele) {
         this.acmeSpiele = acmeSpiele;
@@ -25,42 +30,49 @@ class RelatorioContratosView extends VerticalLayout {
         H1 titulo = new H1("Relatório de contratos");
         add(titulo);
 
-        Grid<Contrato> gridContratos = new Grid<>(Contrato.class, false);
-        gridContratos.addColumn((Contrato contrato) -> contrato.getId()).setHeader("ID");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getData()).setHeader("Data inicial");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getPeriodo()).setHeader("Período/duração");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getNumero())
+        renderGrid();
+        renderBotaoRemoverContrato();
+    }
+
+    public void renderGrid() {
+        this.gridContratos = new Grid<>(Contrato.class, false);
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getId()).setHeader("ID");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getData()).setHeader("Data inicial");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getPeriodo()).setHeader("Período/duração");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getNumero())
                 .setHeader("Número do cliente");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getNome())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getNome())
                 .setHeader("Nome do cliente");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getEmail())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getCliente().getEmail())
                 .setHeader("Email do cliente");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCodigo())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCodigo())
                 .setHeader("Código do jogo");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getNome()).setHeader("Nome do jogo");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getAno()).setHeader("Ano do jogo");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getValorDiario())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getNome())
+                .setHeader("Nome do jogo");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getAno())
+                .setHeader("Ano do jogo");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getValorDiario())
                 .setHeader("Valor diário do jogo");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCategoria())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCategoria())
                 .setHeader("Categoria do jogo");
-        gridContratos.addColumn(
+        this.gridContratos.addColumn(
                 (Contrato contrato) -> contrato.getFormaPagamento() instanceof CartaoCredito
                         ? "Cartão de crédito"
                         : "Pix")
                 .setHeader("Forma de pagamento");
-        gridContratos.addColumn((Contrato contrato) -> contrato.getFormaPagamento().getCod())
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getFormaPagamento().getCod())
                 .setHeader("Código da forma de pagamento");
         gridContratos
                 .addColumn((Contrato contrato) -> contrato.getFormaPagamento().getDiaVencimento())
                 .setHeader("Código da forma de pagamento");
-        gridContratos.addColumn((Contrato contrato) -> {
+        this.gridContratos.addColumn((Contrato contrato) -> {
             if (contrato.getFormaPagamento() instanceof CartaoCredito) {
                 return ((CartaoCredito) contrato.getFormaPagamento()).getNumero();
             }
 
             return ((Pix) contrato.getFormaPagamento()).getChave();
         }).setHeader("Número do cartão ou chave Pix");
-        gridContratos.addColumn((Contrato contrato) -> {
+        this.gridContratos.addColumn((Contrato contrato) -> {
             if (contrato.getFormaPagamento() instanceof CartaoCredito) {
                 return ((CartaoCredito) contrato.getFormaPagamento()).getValidade()
                         .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -69,14 +81,46 @@ class RelatorioContratosView extends VerticalLayout {
             return "-";
         }).setHeader("Vencimento do cartão");
 
-        gridContratos.setEmptyStateText(
+        this.gridContratos.setEmptyStateText(
                 "Você ainda não possui contratos cadastrados. Cadastre um contrato para poder visualizar o relatório.");
-        gridContratos.addColumn(
+        this.gridContratos.addColumn(
                 (Contrato contrato) -> String.valueOf(
-                        contrato.calculaValorFinal()))
+                        contrato.getValorFinal()))
                 .setHeader("Valor total do contrato");
 
-        gridContratos.setItems(this.acmeSpiele.getContratos());
+        atualizarGridContratos();
+
+        this.gridContratos.addSelectionListener(event -> {
+            if (event.getFirstSelectedItem().isPresent()) {
+                this.contratoSelecionado = event.getFirstSelectedItem().get();
+            }
+        });
+
         add(gridContratos);
+    }
+
+    private void renderBotaoRemoverContrato() {
+        Button botaoRemoverContrato = new Button("Remover contrato selecionado");
+        botaoRemoverContrato.addClickListener(event -> {
+            boolean removidoSucesso = this.acmeSpiele.removerContrato(this.contratoSelecionado.getId());
+
+            if (!removidoSucesso) {
+                Notification notificationError = Notification
+                        .show("Erro ao remover contrato. Tente novamente.");
+                notificationError.addThemeVariants(NotificationVariant.ERROR);
+                return;
+            }
+
+            this.contratoSelecionado = null;
+            Notification notificationSuccess = Notification.show("Contrato removido com sucesso!");
+            notificationSuccess.addThemeVariants(NotificationVariant.SUCCESS);
+            atualizarGridContratos();
+
+        });
+        add(botaoRemoverContrato);
+    }
+
+    private void atualizarGridContratos() {
+        this.gridContratos.setItems(this.acmeSpiele.getContratos());
     }
 }
