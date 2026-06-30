@@ -42,4 +42,29 @@ public class BancoJogos {
     public List<Jogo> getJogos() {
         return this.jogos;
     }
+
+    public List<Jogo> getJogosMaiorValorDiario() {
+        List<Jogo> jogosMaiorValorDiario = new ArrayList<>();
+
+        if (this.jogos.isEmpty()) {
+            return jogosMaiorValorDiario;
+        }
+
+        jogosMaiorValorDiario.add(this.jogos.get(0));
+
+        for (Jogo jogo : this.jogos) {
+            if (jogo.getCodigo() == jogosMaiorValorDiario.get(0).getCodigo()) {
+                continue;
+            }
+
+            if (jogo.getValorDiario() > jogosMaiorValorDiario.get(0).getValorDiario()) {
+                jogosMaiorValorDiario.clear();
+                jogosMaiorValorDiario.add(jogo);
+            } else if (jogo.getValorDiario() == jogosMaiorValorDiario.get(0).getValorDiario()) {
+                jogosMaiorValorDiario.add(jogo);
+            }
+        }
+
+        return jogosMaiorValorDiario;
+    }
 }
