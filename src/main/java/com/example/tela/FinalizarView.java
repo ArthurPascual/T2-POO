@@ -4,7 +4,6 @@ import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
@@ -14,7 +13,7 @@ import com.vaadin.flow.component.html.Paragraph;
 
 @Route(value = "finalizar")
 @PageTitle("ACME Spiele")
-@Menu(order = 20, icon = "vaadin:home", title = "Finalizar")
+@Menu(order = 20, icon = "vaadin:sign-out", title = "Finalizar")
 
 class FinalizarView extends VerticalLayout {
     FinalizarView() {

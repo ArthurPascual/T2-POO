@@ -56,18 +56,18 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 - [x] Criar tela cadastrar contrato
 - [x] Mostrar relatório de contratos
 - [x] Criar tela finalizar sistema
+- [x] Criar tela carregar dados (de arquivo CSV)
+- [x] Criar tela mostrar relatório de clientes
 
 ### Arthur
 
 - [x] Criar tela cadastrar jogo
-- [ ] Criar tela mostrar relatório de jogos
-- [ ] Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
+- [x] Criar tela mostrar relatório de jogos
+- [x] Criar botão salvar todos os dados (em arquivo) (CSV ou JSON)
 
 ### Douglas
 
-- [ ] Criar tela cadastrar forma de pagamento
-- [ ] Criar tela mostrar relatório de clientes
-- [ ] Criar tela carregar dados (de arquivo CSV)
+- [x] Criar tela cadastrar forma de pagamento
 
 ## Etapa 8 (tudo numa tela só)
 

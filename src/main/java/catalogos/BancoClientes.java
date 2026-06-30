@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dados.Cliente;
+
 public class BancoClientes {
     private List<Cliente> clientes;
 
@@ -29,11 +30,10 @@ public class BancoClientes {
         return true;
     }
 
-    // pesquisar cliente por numero
     public Cliente getCliente(int numero) {
-        for (Cliente c : clientes) {
-            if (c.getNumero() == numero) {
-                return c;
+        for (Cliente cliente : this.clientes) {
+            if (cliente.getNumero() == numero) {
+                return cliente;
             }
         }
         return null;
@@ -44,6 +44,4 @@ public class BancoClientes {
         List<Cliente> clientesAux = new ArrayList<>(this.clientes);
         return clientesAux;
     }
-
-
 }

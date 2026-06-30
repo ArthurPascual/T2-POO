@@ -1,18 +1,11 @@
 package com.example.tela;
 
 import com.vaadin.flow.router.Menu;
-
-import java.util.List;
-
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-
 
 import app.ACMESpiele;
 import dados.Jogo;
@@ -22,35 +15,26 @@ import dados.Jogo;
 @Menu(order = 0, icon = "vaadin:line-bar-chart", title = "Relatório de jogos")
 
 class RelatorioJogosView extends VerticalLayout {
+    private ACMESpiele acmeSpiele;
 
-  RelatorioJogosView(ACMESpiele acmeSpiele) {
+    RelatorioJogosView(ACMESpiele acmeSpiele) {
+        this.acmeSpiele = acmeSpiele;
 
-    List<Jogo> listaDeJogos = acmeSpiele.getJogos();
+        H1 titulo = new H1("Relatório de jogos");
+        add(titulo);
 
-    H3 titulo = new H3("Relatório Geral de Jogos");
-    add(titulo);
+        Grid<Jogo> gridJogos = new Grid<>(Jogo.class, false);
+        gridJogos.addColumn((Jogo jogo) -> jogo.getCodigo()).setHeader("Código");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getNome()).setHeader("Nome");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getAno()).setHeader("Ano");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getValorDiario()).setHeader("Valor diário");
+        gridJogos.addColumn((Jogo jogo) -> jogo.getCategoria().name()).setHeader("Categoria");
+        gridJogos.addColumn((Jogo jogo) -> jogo.estaContratado() ? "Sim" : "Não").setHeader("Está contratado?");
+        gridJogos.setEmptyStateText(
+                "Você ainda não possui jogos cadastrados. Cadastre um jogo para poder visualizar o relatório.");
 
-    if(listaDeJogos == null || listaDeJogos.isEmpty()){
-      Span mensagemErro = new Span("Erro: Não há nenhum jogo cadastrado no sistema no momento.");
-      mensagemErro.getStyle().set("color", "red");
-      add(mensagemErro);
-    } else {
+        gridJogos.setItems(this.acmeSpiele.getJogos());
 
-      Grid<Jogo> tabelaJogos = new Grid<>(Jogo.class, false);
-
-      tabelaJogos.addColumn(jogo -> jogo.getCodigo()).setHeader("Código");
-      tabelaJogos.addColumn(jogo -> jogo.getNome()).setHeader("Nome do jogo");
-      tabelaJogos.addColumn(jogo -> jogo.getAno()).setHeader("Ano");
-
-      tabelaJogos.addColumn(jogo -> "R$ " + jogo.getValorDiario()).setHeader("Valor Diário");
-
-      tabelaJogos.addColumn(jogo -> jogo.getCategoria().name()).setHeader("Categoria");
-
-      tabelaJogos.addColumn(jogo -> jogo.getContratos().isEmpty() ? "Disponível" : "Alugado").setHeader("Status");
-
-      tabelaJogos.setItems(listaDeJogos);
-      tabelaJogos.setWidthFull();
-      add(tabelaJogos);
+        add(gridJogos);
     }
-  }
 }

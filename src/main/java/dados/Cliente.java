@@ -23,8 +23,19 @@ public abstract class Cliente {
         return formasPagamentoAux;
     }
 
-    public void addFormaPagamento(FormaPagamento formaPagamento) {
+    public boolean addFormaPagamento(FormaPagamento formaPagamento) {
+        if (formaPagamento == null) {
+            return false;
+        }
+
+        for (FormaPagamento formaPagamentoAux : this.formasPagamento) {
+            if (formaPagamentoAux.getCod() == formaPagamento.getCod()) {
+                return false;
+            }
+        }
+
         this.formasPagamento.add(formaPagamento);
+        return true;
     }
 
     public List<Contrato> getContratos() {
@@ -61,4 +72,5 @@ public abstract class Cliente {
 
     public abstract String descrever();
 
+    public abstract String getDocumento();
 }
