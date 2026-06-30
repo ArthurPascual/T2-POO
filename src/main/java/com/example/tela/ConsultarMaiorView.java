@@ -25,6 +25,40 @@ class ConsultarMaiorView extends VerticalLayout {
         this.acmeSpiele = acmeSpiele;
 
         renderJogosMaiorValorDiario();
+        renderContratoMaiorValorFinal();
+    }
+
+    private void renderContratoMaiorValorFinal() {
+        H2 title = new H2("Contrato com Maior Valor Final");
+        add(title);
+
+        List<dados.Contrato> contratosMaiorValorFinal = this.acmeSpiele.getContratosMaiorValorFinal();
+
+        if (contratosMaiorValorFinal.isEmpty()) {
+            Text message = new Text("Nenhum contrato cadastrado.");
+            add(message);
+            return;
+        }
+
+        for (dados.Contrato contrato : contratosMaiorValorFinal) {
+            Hr separator = new Hr();
+            separator.getStyle().set("background-color", "gray");
+            separator.getStyle().set("width", "100%");
+            separator.getStyle().set("height", "1px");
+            Paragraph mensagemId = new Paragraph("ID: " + contrato.getId());
+            mensagemId.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemDataInicio = new Paragraph("Data de início: " + contrato.getData());
+            mensagemDataInicio.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemPeriodo = new Paragraph("Período: " + contrato.getPeriodo());
+            mensagemPeriodo.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemCliente = new Paragraph("Cliente: " + contrato.getCliente().getNome());
+            mensagemCliente.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemJogo = new Paragraph("Jogo: " + contrato.getJogo().getNome());
+            mensagemJogo.getStyle().set("margin", "0 0 0.5rem");
+            Paragraph mensagemValorFinal = new Paragraph("Valor Final: " + contrato.getValorFinal());
+            mensagemValorFinal.getStyle().set("margin", "0 0 0.5rem");
+            add(mensagemId, mensagemCliente, mensagemJogo, mensagemValorFinal, separator);
+        }
     }
 
     private void renderJogosMaiorValorDiario() {

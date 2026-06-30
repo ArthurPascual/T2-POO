@@ -45,6 +45,24 @@ public class BancoContratos {
         return false;
     }
 
+    public List<Contrato> getContratosMaiorValorFinal() {
+        List<Contrato> contratosMaiorValorFinal = new ArrayList<>();
+        double maiorValorFinal = 0.0;
+
+        for (Contrato contrato : contratos) {
+            double valorFinal = contrato.getValorFinal();
+            if (valorFinal > maiorValorFinal) {
+                maiorValorFinal = valorFinal;
+                contratosMaiorValorFinal.clear();
+                contratosMaiorValorFinal.add(contrato);
+            } else if (valorFinal == maiorValorFinal) {
+                contratosMaiorValorFinal.add(contrato);
+            }
+        }
+
+        return contratosMaiorValorFinal;
+    }
+
     // pesquisar contrato pelo id
     public Contrato getContrato(int id) {
         for (Contrato c : contratos) {

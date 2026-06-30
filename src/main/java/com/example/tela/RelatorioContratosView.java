@@ -47,8 +47,10 @@ class RelatorioContratosView extends VerticalLayout {
                 .setHeader("Email do cliente");
         this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCodigo())
                 .setHeader("Código do jogo");
-        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getNome()).setHeader("Nome do jogo");
-        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getAno()).setHeader("Ano do jogo");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getNome())
+                .setHeader("Nome do jogo");
+        this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getAno())
+                .setHeader("Ano do jogo");
         this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getValorDiario())
                 .setHeader("Valor diário do jogo");
         this.gridContratos.addColumn((Contrato contrato) -> contrato.getJogo().getCategoria())
@@ -83,7 +85,7 @@ class RelatorioContratosView extends VerticalLayout {
                 "Você ainda não possui contratos cadastrados. Cadastre um contrato para poder visualizar o relatório.");
         this.gridContratos.addColumn(
                 (Contrato contrato) -> String.valueOf(
-                        contrato.calculaValorFinal()))
+                        contrato.getValorFinal()))
                 .setHeader("Valor total do contrato");
 
         atualizarGridContratos();
@@ -103,7 +105,8 @@ class RelatorioContratosView extends VerticalLayout {
             boolean removidoSucesso = this.acmeSpiele.removerContrato(this.contratoSelecionado.getId());
 
             if (!removidoSucesso) {
-                Notification notificationError = Notification.show("Erro ao remover contrato. Tente novamente.");
+                Notification notificationError = Notification
+                        .show("Erro ao remover contrato. Tente novamente.");
                 notificationError.addThemeVariants(NotificationVariant.ERROR);
                 return;
             }

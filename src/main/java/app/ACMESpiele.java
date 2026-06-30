@@ -195,6 +195,10 @@ public class ACMESpiele {
         return this.bancoJogos.getJogosMaiorValorDiario();
     }
 
+    public List<Contrato> getContratosMaiorValorFinal() {
+        return this.bancoContratos.getContratosMaiorValorFinal();
+    }
+
     public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal,
             LocalDate dataValidade) {
         FormaPagamento formaPagamento;
