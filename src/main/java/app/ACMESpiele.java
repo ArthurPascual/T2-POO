@@ -115,7 +115,44 @@ public class ACMESpiele {
         salvarDadosJogosEmArquivo(nomeArquivo);
         salvarDadosClientesEmArquivo(nomeArquivo);
         salvarDadosFormasPagamentoEmArquivo(nomeArquivo);
+        salvarDadosContratosEmArquivo(nomeArquivo);
         return true;
+    }
+
+    private boolean salvarDadosContratosEmArquivo(String nomeArquivo) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo + " - Contratos.csv"))) {
+
+            writer.println(
+                    "ID;Dia de Início;Período do contrato;Número do cliente;Nome do cliente;E-mail do cliente;Código do jogo;Nome do jogo;Ano do jogo;Valor diário do jogo;Categoria do jogo;Tipo de forma de pagamento;Código da forma de pagamento;Dia de vencimento da forma de pagamento");
+
+            for (Contrato contrato : this.bancoContratos.getContratos()) {
+                String tipoFormaPagamento = "";
+
+                if (contrato.getFormaPagamento() instanceof CartaoCredito) {
+                    tipoFormaPagamento = "Cartão de Crédito";
+                } else if (contrato.getFormaPagamento() instanceof Pix) {
+                    tipoFormaPagamento = "Pix";
+                }
+
+                writer.println(contrato.getId() + ";" + contrato.getData() + ";"
+                        + contrato.getPeriodo() + ";" + contrato.getCliente().getNumero() + ";"
+                        + contrato.getCliente().getNome() + ";"
+                        + contrato.getCliente().getEmail() + ";" + contrato.getJogo().getCodigo() + ";"
+                        + contrato.getJogo().getNome() + ";" + contrato.getJogo().getAno() + ";"
+                        + contrato.getJogo().getValorDiario() + ";" + contrato.getJogo().getCategoria().name() + ";"
+                        + tipoFormaPagamento + ";" + contrato.getFormaPagamento().getCod() + ";"
+                        + contrato.getFormaPagamento().getDiaVencimento());
+            }
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar o arquivo de formas de pagamento: " + e.getMessage());
+            return false;
+        } catch (Exception e) {
+            System.out.println("Erro inesperado: " + e.getMessage());
+            return false;
+        }
     }
 
     private boolean salvarDadosFormasPagamentoEmArquivo(String nomeArquivo) {
@@ -127,18 +164,22 @@ public class ACMESpiele {
             for (FormaPagamento formaPagamento : this.bancoFormasPagamento.getFormasPagamento()) {
                 String numeroOuChave = "";
                 String dataValidade = "";
+                String tipoFormaPagamento = "";
 
                 if (formaPagamento instanceof CartaoCredito) {
                     numeroOuChave = ";";
                     numeroOuChave += ((CartaoCredito) formaPagamento).getNumero();
                     dataValidade = ";";
                     dataValidade += ((CartaoCredito) formaPagamento).getValidade().toString();
+                    tipoFormaPagamento = "Cartão de Crédito";
                 } else if (formaPagamento instanceof Pix) {
                     numeroOuChave = ";";
                     numeroOuChave += ((Pix) formaPagamento).getChave();
+                    tipoFormaPagamento = "Pix";
                 }
 
-                writer.println(formaPagamento.getCod() + ";" + formaPagamento.getDiaVencimento() + ";"
+                writer.println(formaPagamento.getCod() + ";" + tipoFormaPagamento + ";"
+                        + formaPagamento.getDiaVencimento() + ";"
                         + formaPagamento.getCliente().getNumero() + ";" + formaPagamento.getCliente().getNome() + ";"
                         + formaPagamento.getCliente().getEmail() + numeroOuChave + dataValidade);
             }
