@@ -55,6 +55,97 @@ public class ACMESpiele {
             Contrato contratoValido = filaContratosTemporaria.poll();
             bancoContratos.cadastrarContrato(contratoValido);
         }
+
+        // carregarDadosMockados();
+    }
+
+    private void carregarDadosMockados() {
+        cadastrarCliente("Ana Silva", "ana.silva@email.com", "11111111111", 1, "");
+        cadastrarFormaPagamento(1, 3, this.bancoClientes.getCliente(1), "1234 5678 9012 3456",
+                LocalDate.of(2026, 10, 31));
+        cadastrarFormaPagamento(2, 6, this.bancoClientes.getCliente(1),
+                "12345678901234567890123456789012345678901234",
+                null);
+
+        cadastrarCliente("Bruno Souza", "bruno.souza@email.com", "22222222222", 2,
+                "");
+        cadastrarFormaPagamento(3, 6, this.bancoClientes.getCliente(2), "1234 5678 8012 3456",
+                LocalDate.of(2026, 5, 31));
+
+        cadastrarCliente("Carla Mendes", "carla.mendes@email.com", "33333333333", 3,
+                "");
+        cadastrarFormaPagamento(4, 9, this.bancoClientes.getCliente(3),
+                "12345678901234567880123456789012345678901234",
+                null);
+
+        cadastrarCliente("Diego Lima", "diego.lima@email.com", "44444444444", 4, "");
+        cadastrarCliente("Elisa Rocha", "elisa.rocha@email.com", "55555555555", 5,
+                "");
+
+        cadastrarCliente("Futuro Tech LTDA", "contato@futurotech.com",
+                "12345678000100", 6, "Futuro Tech");
+        cadastrarCliente("Horizonte Sistemas LTDA", "contato@horizontesistemas.com",
+                "22345678000100", 7,
+                "Horizonte Sistemas");
+        cadastrarCliente("Infinity Comércio LTDA", "contato@infinitycomercio.com",
+                "32345678000100", 8,
+                "Infinity Comércio");
+        cadastrarCliente("Matriz Soluções LTDA", "contato@matrizsolucoes.com",
+                "42345678000100", 9, "Matriz Soluções");
+        cadastrarCliente("Norte Serviços LTDA", "contato@norteservicos.com",
+                "52345678000100", 10, "Norte Serviços");
+
+        cadastrarJogo(29, "Sky Legends", 2021, 1, Categoria.AVENTURA);
+        cadastrarJogo(24, "Castle Tactics", 2020, 2, Categoria.ESTRATEGIA);
+        cadastrarJogo(19, "Turbo Drift", 2023, 3, Categoria.CORRIDA);
+        cadastrarJogo(34, "Ocean Quest", 2019, 4, Categoria.AVENTURA);
+        cadastrarJogo(39, "Empire Builder", 2022, 5, Categoria.ESTRATEGIA);
+        cadastrarJogo(14, "Street Pulse", 2024, 6, Categoria.CORRIDA);
+        cadastrarJogo(44, "Dungeon Rise", 2021, 7, Categoria.AVENTURA);
+        cadastrarJogo(49, "War Grid", 2023, 8, Categoria.ESTRATEGIA);
+        cadastrarJogo(27, "Nitro Arena", 2022, 9, Categoria.CORRIDA);
+        cadastrarJogo(31, "Mystic Trails", 2020, 10, Categoria.AVENTURA);
+
+        cadastrarContrato(1, LocalDate.of(2024, 6, 1), 7,
+                this.bancoClientes.getCliente(1),
+                this.bancoJogos.getJogo(29),
+                this.bancoClientes.getCliente(1).getFormasPagamento().get(0));
+        cadastrarContrato(2, LocalDate.of(2024, 6, 2), 5,
+                this.bancoClientes.getCliente(2),
+                this.bancoJogos.getJogo(24),
+                this.bancoClientes.getCliente(2).getFormasPagamento().get(0));
+        cadastrarContrato(3, LocalDate.of(2024, 6, 3), 10,
+                this.bancoClientes.getCliente(3),
+                this.bancoJogos.getJogo(19),
+                this.bancoClientes.getCliente(3).getFormasPagamento().get(0));
+        cadastrarContrato(4, LocalDate.of(2024, 6, 4), 3,
+                this.bancoClientes.getCliente(4),
+                this.bancoJogos.getJogo(34),
+                this.bancoClientes.getCliente(4).getFormasPagamento().get(0));
+        cadastrarContrato(5, LocalDate.of(2024, 6, 5), 8,
+                this.bancoClientes.getCliente(5),
+                this.bancoJogos.getJogo(39),
+                this.bancoClientes.getCliente(5).getFormasPagamento().get(0));
+        cadastrarContrato(6, LocalDate.of(2024, 6, 6), 6,
+                this.bancoClientes.getCliente(6),
+                this.bancoJogos.getJogo(14),
+                this.bancoClientes.getCliente(6).getFormasPagamento().get(0));
+        cadastrarContrato(7, LocalDate.of(2024, 6, 7), 4,
+                this.bancoClientes.getCliente(7),
+                this.bancoJogos.getJogo(44),
+                this.bancoClientes.getCliente(7).getFormasPagamento().get(0));
+        cadastrarContrato(8, LocalDate.of(2024, 6, 8), 9,
+                this.bancoClientes.getCliente(8),
+                this.bancoJogos.getJogo(49),
+                this.bancoClientes.getCliente(8).getFormasPagamento().get(0));
+        cadastrarContrato(9, LocalDate.of(2024, 6, 9), 5,
+                this.bancoClientes.getCliente(9),
+                this.bancoJogos.getJogo(27),
+                this.bancoClientes.getCliente(9).getFormasPagamento().get(0));
+        cadastrarContrato(10, LocalDate.of(2024, 6, 10), 7,
+                this.bancoClientes.getCliente(10),
+                this.bancoJogos.getJogo(31),
+                this.bancoClientes.getCliente(10).getFormasPagamento().get(0));
     }
 
     public boolean cadastrarCliente(String nome, String email, String cpfCnpj, int numero, String nomeFantasia) {
@@ -201,7 +292,7 @@ public class ACMESpiele {
                     if (cliente == null || jogo == null || formaPagamento == null) {
                         System.out.println(
                                 "Erro ao cadastrar contrato: Cliente, Jogo ou Forma de Pagamento não encontrado.");
-                        continue;
+                        return false;
                     }
 
                     cadastrarContrato(id, dataInicio, periodo, cliente, jogo, formaPagamento);
