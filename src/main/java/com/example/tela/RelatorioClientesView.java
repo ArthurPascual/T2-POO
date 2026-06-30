@@ -9,6 +9,7 @@ import com.vaadin.flow.router.Route;
 
 import app.ACMESpiele;
 import dados.Cliente;
+import dados.Corporativo;
 
 @Route(value = "relatorio-clientes")
 @PageTitle("Relatório de clientes")
@@ -24,9 +25,17 @@ class RelatorioClientesView extends VerticalLayout {
         add(titulo);
 
         Grid<Cliente> gridClientes = new Grid<>(Cliente.class, false);
-        gridClientes.addColumn((Cliente cliente) -> cliente.getNumero()).setHeader("Número do cliente");
-        gridClientes.addColumn((Cliente cliente) -> cliente.getNome()).setHeader("Nome do cliente");
-        gridClientes.addColumn((Cliente cliente) -> cliente.getEmail()).setHeader("Email do cliente");
+        gridClientes.addColumn((Cliente cliente) -> cliente.getNumero()).setHeader("Número");
+        gridClientes.addColumn((Cliente cliente) -> cliente.getNome()).setHeader("Nome");
+        gridClientes.addColumn((Cliente cliente) -> cliente.getEmail()).setHeader("Email");
+        gridClientes.addColumn((Cliente cliente) -> cliente.getDocumento()).setHeader("CPF/CNPJ");
+        gridClientes.addColumn((Cliente cliente) -> {
+            if (cliente instanceof Corporativo) {
+                return ((Corporativo) cliente).getNomeFantasia();
+            }
+
+            return "";
+        }).setHeader("Nome Fantasia");
 
         gridClientes.setEmptyStateText(
                 "Você ainda não possui contratos cadastrados. Cadastre um contrato para poder visualizar o relatório.");
