@@ -183,6 +183,10 @@ public class ACMESpiele {
         return this.bancoContratos.getContratos();
     }
 
+    public List<FormaPagamento> getFormasPagamento() {
+        return this.bancoFormasPagamento.getFormasPagamento();
+    }
+
     public boolean cadastrarFormaPagamento(int cod, int diaVencimento, Cliente cliente, String numeroPrincipal,
             LocalDate dataValidade) {
         FormaPagamento formaPagamento;
@@ -248,8 +252,12 @@ public class ACMESpiele {
                     String numeroPrincipal = linhaDividida[4];
 
                     LocalDate dataValidade = null;
-                    if (linhaDividida.length > 5 && !linhaDividida[6].isEmpty()) {
-                        dataValidade = LocalDate.parse(linhaDividida[6]);
+                    if (linhaDividida.length > 5 && !linhaDividida[5].isEmpty()) {
+                        String[] dataInicioDividida = linhaDividida[5].split("/");
+                        int dia = Integer.parseInt(dataInicioDividida[0]);
+                        int mes = Integer.parseInt(dataInicioDividida[1]);
+                        int ano = Integer.parseInt(dataInicioDividida[2]);
+                        dataValidade = LocalDate.of(ano, mes, dia);
                     }
 
                     cadastrarFormaPagamento(cod, diaVencimento, cliente, numeroPrincipal, dataValidade);
