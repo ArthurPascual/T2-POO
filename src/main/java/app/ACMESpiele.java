@@ -166,6 +166,9 @@ public class ACMESpiele {
 
     public boolean cadastrarContrato(int id, LocalDate data, int periodo, Cliente cliente, Jogo jogo,
             FormaPagamento formaPagamento) {
+        if (cliente == null || jogo == null || formaPagamento == null) {
+            return false;
+        }
         Contrato novoContrato = new Contrato(id, data, periodo, cliente, jogo, formaPagamento);
 
         boolean contratoCadastratoBancoContratos = this.bancoContratos.cadastrarContrato(novoContrato);
