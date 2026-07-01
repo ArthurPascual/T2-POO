@@ -148,7 +148,7 @@ class CadastrarContratoView extends VerticalLayout {
     }
 
     private void renderBotaoCadastrarContrato() {
-        Button botaoCadastrarContrato = new Button("Cadastrar cliente");
+        Button botaoCadastrarContrato = new Button("Cadastrar contrato");
         botaoCadastrarContrato.addClickListener(event -> {
             int id = campoId.getValue();
             LocalDate dataInicio = campoDataInicio.getValue();
