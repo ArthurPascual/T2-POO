@@ -88,7 +88,7 @@ class ConsultarMaiorView extends VerticalLayout {
             mensagemCliente.getStyle().set("margin", "0 0 0.5rem");
             Paragraph mensagemJogo = new Paragraph("Jogo: " + contrato.getJogo().getNome());
             mensagemJogo.getStyle().set("margin", "0 0 0.5rem");
-            Paragraph mensagemValorFinal = new Paragraph("Valor Final: " + contrato.getValorFinal());
+            Paragraph mensagemValorFinal = new Paragraph("Valor Final: " + contrato.calculaValorFinal());
             mensagemValorFinal.getStyle().set("margin", "0 0 0.5rem");
             add(mensagemId, mensagemCliente, mensagemJogo, mensagemValorFinal, separator);
         }

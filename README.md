@@ -87,12 +87,15 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 
 - [ ] Tá permitindo cadastrar jogo com codigo repetido
 
+### André
+
+- [ ] Se deleter o contrato, o jogo pode ser contratado por outro cliente
+
 # Observações
 
-- [ ] Cuidar erros dos arquivos CSV de entrada
+- [x] Cuidar erros dos arquivos CSV de entrada
 - [x] Colocar contratos numa queue (usar enqueue e dequeue)
-- [ ] Apenas 1 jogo por contrato
-- [ ] Se deleter o contrato, o jogo pode ser contratado por outro cliente
-- [ ] Botão carregar dados
-- [ ] Botão salvar dados
-- [ ] Botão finalizar sistema
+- [x] Apenas 1 jogo por contrato
+- [x] Botão carregar dados
+- [x] Botão salvar dados
+- [x] Botão finalizar sistema

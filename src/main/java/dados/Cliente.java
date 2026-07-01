@@ -49,7 +49,7 @@ public abstract class Cliente {
     public double getMontanteContratos() {
         double montante = 0.0;
         for (Contrato contrato : this.contratos) {
-            montante += contrato.getValorFinal();
+            montante += contrato.calculaValorFinal();
         }
         return montante;
     }

@@ -19,7 +19,7 @@ public class Contrato {
         this.formaPagamento = formaPagamento;
     }
 
-    public double getValorFinal() {
+    public double calculaValorFinal() {
         double valorFinal = this.jogo.getValorDiario();
 
         if (this.jogo.getCategoria() == Categoria.AVENTURA) {
