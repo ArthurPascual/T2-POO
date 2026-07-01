@@ -90,6 +90,9 @@ https://moodle.pucrs.br/pluginfile.php/5961703/mod_resource/content/39/ProgOO-Tr
 ### André
 
 - [ ] Se deleter o contrato, o jogo pode ser contratado por outro cliente
+- [x] Botão cadastrar cliente na tela cadastrar contrato
+- [x] Consultar maiores, formatar valor
+- [x] E valores todos zerados
 
 # Observações
 

@@ -55,7 +55,7 @@ class ConsultarMaiorView extends VerticalLayout {
             Paragraph mensagemEmail = new Paragraph("Email: " + cliente.getEmail());
             mensagemEmail.getStyle().set("margin", "0 0 0.5rem");
             Paragraph mensagemMontanteContratos = new Paragraph(
-                    "Montante em Contratos: " + cliente.getMontanteContratos());
+                    "Montante em Contratos: R$ " + String.format("%.2f", cliente.getMontanteContratos()));
             mensagemMontanteContratos.getStyle().set("margin", "0 0 0.5rem");
             add(mensagemNumero, mensagemNome, mensagemEmail, mensagemMontanteContratos, separator);
         }
@@ -88,7 +88,8 @@ class ConsultarMaiorView extends VerticalLayout {
             mensagemCliente.getStyle().set("margin", "0 0 0.5rem");
             Paragraph mensagemJogo = new Paragraph("Jogo: " + contrato.getJogo().getNome());
             mensagemJogo.getStyle().set("margin", "0 0 0.5rem");
-            Paragraph mensagemValorFinal = new Paragraph("Valor Final: " + contrato.calculaValorFinal());
+            Paragraph mensagemValorFinal = new Paragraph(
+                    "Valor Final: R$ " + String.format("%.2f", contrato.calculaValorFinal()));
             mensagemValorFinal.getStyle().set("margin", "0 0 0.5rem");
             add(mensagemId, mensagemCliente, mensagemJogo, mensagemValorFinal, separator);
         }
@@ -117,7 +118,8 @@ class ConsultarMaiorView extends VerticalLayout {
             mensagemNome.getStyle().set("margin", "0 0 0.5rem");
             Paragraph mensagemAno = new Paragraph("Ano: " + jogo.getAno());
             mensagemAno.getStyle().set("margin", "0 0 0.5rem");
-            Paragraph mensagemValorDiario = new Paragraph("Valor Diário: " + jogo.getValorDiario());
+            Paragraph mensagemValorDiario = new Paragraph(
+                    "Valor Diário: R$ " + String.format("%.2f", jogo.getValorDiario()));
             mensagemValorDiario.getStyle().set("margin", "0 0 0.5rem");
             Paragraph mensagemCategoria = new Paragraph("Categoria: " + jogo.getCategoria().name());
             mensagemCategoria.getStyle().set("margin", "0 0 0.5rem");

@@ -42,8 +42,20 @@ public abstract class Cliente {
         return new ArrayList<>(this.contratos);
     }
 
-    public void addContrato(Contrato contrato) {
+    public boolean addContrato(Contrato contrato) {
+        if (contrato == null) {
+            return false;
+        }
+
+        for (Contrato contratoAtual : this.contratos) {
+            if (contratoAtual.getId() == contrato.getId()) {
+                return false;
+            }
+        }
+
         this.contratos.add(contrato);
+
+        return true;
     }
 
     public double getMontanteContratos() {
