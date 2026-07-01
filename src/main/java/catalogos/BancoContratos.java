@@ -50,7 +50,7 @@ public class BancoContratos {
         double maiorValorFinal = 0.0;
 
         for (Contrato contrato : contratos) {
-            double valorFinal = contrato.getValorFinal();
+            double valorFinal = contrato.calculaValorFinal();
             if (valorFinal > maiorValorFinal) {
                 maiorValorFinal = valorFinal;
                 contratosMaiorValorFinal.clear();
