@@ -1,0 +1,8 @@
+# Ignorar arquivos gerados pelo Vaadin e dependências web
+*.js linguist-vendored
+*.ts linguist-vendored
+*.html linguist-vendored
+*.css linguist-vendored
+node_modules/** linguist-vendored
+frontend/** linguist-vendored
+bin/main/frontend/** linguist-vendored
